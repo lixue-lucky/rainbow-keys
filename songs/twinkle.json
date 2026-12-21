@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "twinkle",
+  "title": "小星星",
+  "stage": "L1",
+  "level": "★☆☆ 入门",
+  "status": "verified",
+  "license": "public-domain",
+  "source": "传统法国民谣《Ah! vous dirai-je, maman》C大调标准简谱",
+  "timeSignature": "4/4",
+  "beatsPerBar": 4,
+  "barsPerRow": 2,
+  "defaultBpm": 56,
+  "listenBpm": 84,
+  "rows": [
+    {
+      "section": "第 1 句",
+      "group": "主歌",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "一", "finger": 1 },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "闪", "finger": 1 },
+        { "beat": 2, "dur": 1, "note": "G4", "lyric": "一", "finger": 5 },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "闪", "finger": 5 },
+        { "beat": 4, "dur": 1, "note": "A4", "lyric": "亮", "finger": 5 },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "晶", "finger": 5 },
+        { "beat": 6, "dur": 2, "note": "G4", "lyric": "晶", "finger": 4 }
+      ]
+    },
+    {
+      "section": "第 2 句",
+      "group": "主歌",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "F4", "lyric": "满", "finger": 4 },
+        { "beat": 1, "dur": 1, "note": "F4", "lyric": "天", "finger": 4 },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "都", "finger": 3 },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "是", "finger": 3 },
+        { "beat": 4, "dur": 1, "note": "D4", "lyric": "小", "finger": 2 },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "星", "finger": 2 },
+        { "beat": 6, "dur": 2, "note": "C4", "lyric": "星", "finger": 1 }
+      ]
+    },
+    {
+      "section": "第 3 句",
+      "group": "中段",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "G4", "lyric": "挂", "finger": 5 },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "在", "finger": 5 },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "天", "finger": 4 },
+        { "beat": 3, "dur": 1, "note": "F4", "lyric": "空", "finger": 4 },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "放", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "光", "finger": 3 },
+        { "beat": 6, "dur": 2, "note": "D4", "lyric": "明", "finger": 2 }
+      ]
+    },
+    {
+      "section": "第 4 句",
+      "group": "中段",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "G4", "lyric": "好", "finger": 5 },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "像", "finger": 5 },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "许", "finger": 4 },
+        { "beat": 3, "dur": 1, "note": "F4", "lyric": "多", "finger": 4 },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "小", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "眼", "finger": 3 },
+        { "beat": 6, "dur": 2, "note": "D4", "lyric": "睛", "finger": 2 }
+      ]
+    },
+    {
+      "section": "第 5 句",
+      "group": "再现",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "一", "finger": 1 },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "闪", "finger": 1 },
+        { "beat": 2, "dur": 1, "note": "G4", "lyric": "一", "finger": 5 },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "闪", "finger": 5 },
+        { "beat": 4, "dur": 1, "note": "A4", "lyric": "亮", "finger": 5 },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "晶", "finger": 5 },
+        { "beat": 6, "dur": 2, "note": "G4", "lyric": "晶", "finger": 4 }
+      ]
+    },
+    {
+      "section": "尾声",
+      "group": "再现",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "F4", "lyric": "满", "finger": 4 },
+        { "beat": 1, "dur": 1, "note": "F4", "lyric": "天", "finger": 4 },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "都", "finger": 3 },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "是", "finger": 3 },
+        { "beat": 4, "dur": 1, "note": "D4", "lyric": "小", "finger": 2 },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "星", "finger": 2 },
+        { "beat": 6, "dur": 2, "note": "C4", "lyric": "星", "finger": 1 }
+      ]
+    }
+  ]
+}

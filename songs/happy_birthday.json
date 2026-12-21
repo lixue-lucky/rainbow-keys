@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "happy_birthday",
+  "title": "生日快乐",
+  "stage": "L1",
+  "level": "★☆☆ 入门",
+  "status": "verified",
+  "license": "public-domain",
+  "source": "传统公版歌曲《Happy Birthday to You》（1893年 Hill 姐妹旋律）C大调3/4拍标准简谱",
+  "timeSignature": "3/4",
+  "beatsPerBar": 3,
+  "barsPerRow": 2,
+  "defaultBpm": 54,
+  "listenBpm": 84,
+  "rows": [
+    {
+      "section": "第 1 句",
+      "notes": [
+        { "beat": 2, "dur": 0.5, "note": "G3", "lyric": "祝" },
+        { "beat": 2.5, "dur": 0.5, "note": "G3", "lyric": "你" },
+        { "beat": 3, "dur": 1, "note": "A3", "lyric": "生" },
+        { "beat": 4, "dur": 1, "note": "G3", "lyric": "日" },
+        { "beat": 5, "dur": 1, "note": "C4", "lyric": "快" }
+      ]
+    },
+    {
+      "section": "第 2 句",
+      "notes": [
+        { "beat": 0, "dur": 2, "note": "B3", "lyric": "乐" },
+        { "beat": 2, "dur": 0.5, "note": "G3", "lyric": "祝" },
+        { "beat": 2.5, "dur": 0.5, "note": "G3", "lyric": "你" },
+        { "beat": 3, "dur": 1, "note": "A3", "lyric": "生" },
+        { "beat": 4, "dur": 1, "note": "G3", "lyric": "日" },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "快" }
+      ]
+    },
+    {
+      "section": "第 3 句",
+      "notes": [
+        { "beat": 0, "dur": 2, "note": "C4", "lyric": "乐" },
+        { "beat": 2, "dur": 0.5, "note": "G3", "lyric": "祝" },
+        { "beat": 2.5, "dur": 0.5, "note": "G3", "lyric": "你" },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "生" },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "日" },
+        { "beat": 5, "dur": 1, "note": "C4", "lyric": "快" }
+      ]
+    },
+    {
+      "section": "第 4 句",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "B3", "lyric": "乐" },
+        { "beat": 1, "dur": 1, "note": "A3", "lyric": "" },
+        { "beat": 2, "dur": 0.5, "note": "F4", "lyric": "祝" },
+        { "beat": 2.5, "dur": 0.5, "note": "F4", "lyric": "你" },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "生" },
+        { "beat": 4, "dur": 1, "note": "C4", "lyric": "日" },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "快" }
+      ]
+    },
+    {
+      "section": "尾声",
+      "notes": [
+        { "beat": 0, "dur": 3, "note": "C4", "lyric": "乐" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rainbow Keys · 彩虹慢速跟练谱</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="title-row">
+          <h1 class="song-title" id="songTitle">加载中…</h1>
+          <select id="songSelect" class="song-select" aria-label="切换曲目"></select>
+        </div>
+        <div class="song-meta">
+          <span id="songMetaText">正在读取曲库…</span>
+          <button id="masteredBtn" class="mastered-btn" type="button">○ 标记已学会</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="bpm-pill" title="调节播放速度">
+          <span>速度</span>
+          <input type="range" id="bpmSlider" min="36" max="100" step="2" value="56" />
+          <strong id="bpmVal">56 拍</strong>
+        </div>
+        <button id="loopRowBtn" class="pill-btn" type="button">↻ 单行循环</button>
+        <button id="playBtn" class="play-btn" type="button">▶ 开始跟练</button>
+        <button id="optsBtn" class="pill-btn" type="button" aria-label="更多选项">⚙ 选项</button>
+
+        <div class="popover" id="optsPopover" role="menu">
+          <div class="popover-title">练习偏好</div>
+          <label class="opt-row">
+            <span id="countInLabel">预备拍 (1-2-3-4)</span>
+            <input type="checkbox" id="countInToggle" checked />
+          </label>
+          <label class="opt-row">
+            <span>节拍器滴答声</span>
+            <input type="checkbox" id="metroToggle" checked />
+          </label>
+          <label class="opt-row">
+            <span>示范琴声</span>
+            <input type="checkbox" id="pianoToggle" checked />
+          </label>
+          <div class="popover-divider"></div>
+          <label class="opt-row">
+            <span>显示简谱数字</span>
+            <input type="checkbox" id="jianpuToggle" />
+          </label>
+          <label class="opt-row">
+            <span>显示 29 键对照</span>
+            <input type="checkbox" id="kbdToggle" />
+          </label>
+          <div class="popover-divider"></div>
+          <button id="resetBtn" class="opt-action" type="button">↺ 回到第 1 句重来</button>
+          <div class="popover-divider"></div>
+          <div class="popover-title">私人曲谱与备份</div>
+          <button id="importSongBtn" class="opt-action" type="button">＋ 导入私人曲谱 (JSON)</button>
+          <button id="deleteSongBtn" class="opt-action danger" type="button" style="display:none;">✕ 删除当前私人曲谱</button>
+          <div class="opt-btn-row">
+            <button id="exportBackupBtn" class="opt-action" type="button">导出备份</button>
+            <button id="importBackupBtn" class="opt-action" type="button">恢复备份</button>
+          </div>
+          <input type="file" id="importSongInput" accept=".json,application/json" hidden />
+          <input type="file" id="importBackupInput" accept=".json,application/json" hidden />
+        </div>
+      </div>
+    </header>
+
+    <main class="sheet-card">
+      <div class="sheet-header">
+        <div class="sheet-title-left">
+          <span class="status-badge" id="sectionTag">第 1 句</span>
+          <span class="sheet-progress" id="sheetProgress">1 / 1</span>
+        </div>
+        <div class="beat-lights" id="beatLights"></div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="playhead" id="playhead"></div>
+        <div class="beat-ruler" id="beatRuler"></div>
+        <div class="notes-track" id="notesTrack">
+          <div class="bar-divider"></div>
+        </div>
+        <div class="lyrics-track" id="lyricsTrack">
+          <div class="bar-divider"></div>
+        </div>
+      </div>
+    </main>
+
+    <section class="songbook-card">
+      <div class="songbook-head">
+        <h2 class="songbook-title">全曲口诀</h2>
+        <button id="hideChantBtn" class="mini-toggle" type="button">背谱自测：遮住口诀</button>
+      </div>
+      <div class="chant-scroll" id="chantScroll">
+        <div class="chant-list" id="chantList"></div>
+      </div>
+    </section>
+
+    <section class="kbd-card" id="kbdCard" style="display:none;">
+      <div class="kbd-header">
+        <span><strong>29 键彩虹琴对照</strong>（1:1 对应真琴 G3–B5，点击可试听）</span>
+        <span>橙框 = 当前音</span>
+      </div>
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

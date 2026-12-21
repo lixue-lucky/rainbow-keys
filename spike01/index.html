@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rainbow Keys · 慢速跟练谱</title>
+  <style>
+    :root {
+      --canvas: #f6f3ec;
+      --surface: #fffdf9;
+      --surface-subtle: #faf7f0;
+      --hairline: rgba(28, 25, 23, 0.08);
+      --hairline-strong: rgba(28, 25, 23, 0.14);
+      --ink: #1c1917;
+      --ink-soft: #57534e;
+      --ink-muted: #8c857d;
+      --accent: #df5a2b;
+      --accent-soft: rgba(223, 90, 43, 0.12);
+      --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 10px 30px rgba(28, 25, 23, 0.045);
+      --shadow-float: 0 14px 36px rgba(28, 25, 23, 0.12), 0 2px 6px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background:
+        radial-gradient(1000px 500px at 15% -10%, rgba(253, 230, 178, 0.35), transparent 60%),
+        radial-gradient(900px 500px at 88% 0%, rgba(212, 238, 247, 0.35), transparent 60%),
+        var(--canvas);
+      color: var(--ink);
+      padding: 26px 28px 36px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Editorial Top Bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 4px 2px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .song-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .song-select {
+      appearance: none;
+      -webkit-appearance: none;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2378716c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E") no-repeat right 11px center;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 6px 30px 6px 14px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .song-select:hover { border-color: rgba(28, 25, 23, 0.28); }
+
+    .song-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+    .mastered-btn {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: transparent;
+      border: 1px dashed var(--hairline-strong);
+      border-radius: 999px;
+      padding: 2px 10px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mastered-btn:hover {
+      color: var(--ink);
+      border-style: solid;
+    }
+    .mastered-btn.done {
+      color: #15803d;
+      background: #e9f7ef;
+      border: 1px solid #a7dfc0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .pill-btn {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 8px 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+      transition: all 0.15s ease;
+    }
+    .pill-btn:hover {
+      border-color: rgba(28, 25, 23, 0.28);
+      color: var(--ink);
+    }
+    .pill-btn.active {
+      background: #fff3ed;
+      border-color: rgba(223, 90, 43, 0.45);
+      color: var(--accent);
+    }
+
+    .play-btn {
+      font: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--ink);
+      border: none;
+      border-radius: 999px;
+      padding: 9px 22px;
+      min-width: 118px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      box-shadow: 0 4px 14px rgba(28, 25, 23, 0.18);
+      transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .play-btn:hover { transform: translateY(-1px); }
+    .play-btn.playing {
+      background: var(--accent);
+      box-shadow: 0 6px 18px rgba(223, 90, 43, 0.32);
+    }
+
+    .bpm-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      color: var(--ink-soft);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.03);
+    }
+    .bpm-pill input[type="range"] {
+      width: 78px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .bpm-pill strong {
+      min-width: 56px;
+      text-align: right;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Settings Popover */
+    .popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: 230px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-float);
+      z-index: 30;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .popover.open { display: flex; }
+    .popover-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .opt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--ink);
+      padding: 3px 2px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .opt-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .popover-divider {
+      height: 1px;
+      background: var(--hairline);
+      margin: 2px 0;
+    }
+    .opt-action {
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .opt-action:hover { color: var(--ink); border-color: var(--hairline-strong); }
+
+    /* Main Sheet Card */
+    .sheet-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 20px 24px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 12px;
+    }
+
+    .sheet-title-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .sheet-progress {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .beat-status {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .beat-lights {
+      display: flex;
+      gap: 6px;
+    }
+    .beat-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #f1ede4;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.09s ease;
+    }
+    .beat-dot.on {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(1.12);
+      box-shadow: 0 4px 12px rgba(223, 90, 43, 0.38);
+    }
+
+    /* Sheet Timeline */
+    .timeline-wrap {
+      position: relative;
+      border-radius: 16px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      overflow: hidden;
+    }
+
+    .playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 28px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, rgba(223,90,43,0), rgba(223,90,43,0.18), rgba(223,90,43,0));
+      border-left: 2px solid var(--accent);
+      pointer-events: none;
+      z-index: 6;
+      display: none;
+    }
+
+    .beat-ruler {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      border-bottom: 1px solid var(--hairline);
+      background: rgba(255, 253, 249, 0.6);
+    }
+    .beat-cell {
+      padding: 8px 0;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .beat-cell.bar-mid {
+      border-left: 1.5px solid var(--hairline-strong);
+    }
+
+    .notes-track {
+      position: relative;
+      height: 112px;
+      background-image: repeating-linear-gradient(
+        to right,
+        transparent 0,
+        transparent calc(12.5% - 1px),
+        rgba(28, 25, 23, 0.045) calc(12.5% - 1px),
+        rgba(28, 25, 23, 0.045) 12.5%
+      );
+    }
+    .lyrics-track {
+      position: relative;
+      height: 44px;
+      border-top: 1px solid var(--hairline);
+      background: rgba(255, 253, 249, 0.72);
+    }
+    .lyric-cell {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 0.1s ease, transform 0.1s ease;
+      user-select: none;
+    }
+    .lyric-cell.active {
+      color: var(--accent);
+      font-weight: 800;
+      transform: scale(1.16);
+    }
+    .bar-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1.5px;
+      background: var(--hairline-strong);
+      pointer-events: none;
+    }
+
+    .note-block {
+      position: absolute;
+      top: 14px;
+      bottom: 14px;
+      border-radius: 14px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.75), 0 2px 6px rgba(28, 25, 23, 0.05);
+      transition: transform 0.1s cubic-bezier(.2,.8,.2,1), box-shadow 0.12s ease;
+      overflow: hidden;
+    }
+    .note-block:hover {
+      transform: translateY(-2px);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 6px 14px rgba(28, 25, 23, 0.08);
+    }
+    .note-block.active {
+      transform: translateY(-4px) scale(1.025);
+      box-shadow: 0 0 0 2.5px var(--accent), 0 12px 24px rgba(223, 90, 43, 0.22);
+      z-index: 5;
+    }
+
+    .note-jianpu {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      line-height: 1;
+    }
+    .note-solfege {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sol-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.02;
+    }
+    .oct-dot {
+      font-size: 0.52em;
+      line-height: 0.58;
+      color: var(--ink);
+    }
+
+    .sheet-footer {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+    .coach-tip {
+      font-weight: 500;
+    }
+    .shortcut-hint {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    kbd {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      background: #efeae0;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 6px;
+      padding: 1px 6px;
+      color: var(--ink-soft);
+    }
+
+    /* Full Songbook Card */
+    .songbook-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 20px 24px 22px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .songbook-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .songbook-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+    .mini-toggle {
+      font: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--surface-subtle);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 4px 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .mini-toggle:hover { color: var(--ink); border-color: var(--hairline-strong); }
+    .mini-toggle.active {
+      background: #fff3ed;
+      border-color: rgba(223, 90, 43, 0.45);
+      color: var(--accent);
+    }
+
+    .chant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chant-row {
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      align-items: start;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .chant-row:hover {
+      background: var(--surface-subtle);
+    }
+    .chant-row.current {
+      background: #fdf6ee;
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .chant-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      padding-top: 2px;
+    }
+    .chant-row.current .chant-num { color: var(--accent); }
+
+    .chant-body {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .chant-lyric-preview {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.35;
+      letter-spacing: 0.02em;
+    }
+    .chant-row.current .chant-lyric-preview {
+      color: var(--ink);
+    }
+
+    .chant-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.2s ease, filter 0.2s ease;
+    }
+    .chant-list.hide-chant .chant-pills {
+      opacity: 0.08;
+      filter: blur(5px);
+    }
+    .chant-list.hide-chant .chant-row:hover .chant-pills {
+      opacity: 1;
+      filter: none;
+    }
+
+    .chant-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .chant-pill.long { min-width: 60px; }
+    .chant-pill:hover { transform: translateY(-1px); }
+    .chant-pill.active {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 2px var(--accent), 0 4px 12px rgba(223, 90, 43, 0.28);
+    }
+
+    .chant-sep {
+      color: rgba(28, 25, 23, 0.22);
+      font-weight: 600;
+      margin: 0 3px;
+      user-select: none;
+    }
+
+    /* Optional 29-Key Reference Keyboard */
+    .kbd-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 22px;
+      padding: 16px 22px 20px;
+      box-shadow: var(--shadow-card);
+    }
+    .kbd-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .keyboard {
+      position: relative;
+      display: flex;
+      height: 168px;
+      user-select: none;
+      border-radius: 14px;
+      padding: 6px;
+      background: #ece7dc;
+      gap: 3px;
+    }
+    .white-key {
+      flex: 1;
+      border-radius: 0 0 10px 10px;
+      border: 1px solid rgba(28, 25, 23, 0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 10px;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .white-key .wk-sol {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 253, 249, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+    }
+    .white-key.active {
+      transform: translateY(3px);
+      box-shadow: inset 0 0 0 3px var(--accent), 0 0 16px rgba(223, 90, 43, 0.45);
+      z-index: 3;
+    }
+    .black-key {
+      position: absolute;
+      top: 6px;
+      width: 3.3%;
+      height: 92px;
+      background: linear-gradient(180deg, #3c3734, #1c1917);
+      border-radius: 0 0 7px 7px;
+      z-index: 4;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(28, 25, 23, 0.28);
+    }
+    .black-key.active {
+      background: var(--accent);
+      transform: translateY(2px);
+    }
+
+    @media (max-width: 780px) {
+      .chant-row { grid-template-columns: 26px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="title-row">
+          <h1 class="song-title" id="songTitle">小星星</h1>
+          <select id="songSelect" class="song-select" aria-label="切换曲目"></select>
+        </div>
+        <div class="song-meta">
+          <span id="songMetaText">★☆☆ 入门 · 只用 6 颗白键 · 已练 0 遍</span>
+          <button id="masteredBtn" class="mastered-btn">○ 标记已学会</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="bpm-pill" title="调节播放速度">
+          <span>速度</span>
+          <input type="range" id="bpmSlider" min="36" max="100" step="2" value="56" />
+          <strong id="bpmVal">56 拍</strong>
+        </div>
+        <button id="loopRowBtn" class="pill-btn">↻ 单行循环</button>
+        <button id="playBtn" class="play-btn">▶ 开始跟练</button>
+        <button id="optsBtn" class="pill-btn" aria-label="更多选项">⚙ 选项</button>
+
+        <div class="popover" id="optsPopover">
+          <div class="popover-title">练习偏好</div>
+          <label class="opt-row"><span>预备拍 (1-2-3-4)</span><input type="checkbox" id="countInToggle" checked /></label>
+          <label class="opt-row"><span>节拍器滴答声</span><input type="checkbox" id="metroToggle" checked /></label>
+          <label class="opt-row"><span>示范琴声</span><input type="checkbox" id="pianoToggle" checked /></label>
+          <div class="popover-divider"></div>
+          <label class="opt-row"><span>显示简谱数字</span><input type="checkbox" id="jianpuToggle" /></label>
+          <label class="opt-row"><span>显示 29 键对照</span><input type="checkbox" id="kbdToggle" /></label>
+          <div class="popover-divider"></div>
+          <button id="resetBtn" class="opt-action">↺ 回到第 1 行重来</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="sheet-card">
+      <div class="sheet-header">
+        <div class="sheet-title-left">
+          <span class="status-badge" id="sectionTag">第 1 句</span>
+          <span class="sheet-progress" id="sheetProgress">1 / 6</span>
+        </div>
+        <div class="beat-lights">
+          <div class="beat-dot" id="b1">1</div>
+          <div class="beat-dot" id="b2">2</div>
+          <div class="beat-dot" id="b3">3</div>
+          <div class="beat-dot" id="b4">4</div>
+        </div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="playhead" id="playhead"></div>
+        <div class="beat-ruler">
+          <div class="beat-cell">1</div>
+          <div class="beat-cell">2</div>
+          <div class="beat-cell">3</div>
+          <div class="beat-cell">4</div>
+          <div class="beat-cell bar-mid">1</div>
+          <div class="beat-cell">2</div>
+          <div class="beat-cell">3</div>
+          <div class="beat-cell">4</div>
+        </div>
+        <div class="notes-track" id="notesTrack">
+          <div class="bar-divider"></div>
+        </div>
+        <div class="lyrics-track" id="lyricsTrack">
+          <div class="bar-divider"></div>
+        </div>
+      </div>
+    </main>
+
+    <section class="songbook-card">
+      <div class="songbook-head">
+        <h2 class="songbook-title">全曲口诀</h2>
+        <button id="hideChantBtn" class="mini-toggle">背谱自测：遮住口诀</button>
+      </div>
+      <div class="chant-list" id="chantList"></div>
+    </section>
+
+    <section class="kbd-card" id="kbdCard" style="display:none;">
+      <div class="kbd-header">
+        <span><strong>29 键彩虹琴对照</strong>（1:1 对应你家真琴，点击可发声）</span>
+        <span>橙框 = 当前音</span>
+      </div>
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+  </div>
+
+  <script>
+    // 温润水彩级彩虹色（低饱和、护眼，且严格对应 29 键 G3 ~ B5）
+    const WHITE_KEYS = [
+      { id: "G3",  sol: "Sol", jianpu: "5̣", midi: 55, bg: "#fde2e2", bd: "#f2b6b6" },
+      { id: "A3",  sol: "La",  jianpu: "6̣", midi: 57, bg: "#fdebd3", bd: "#f0c99a" },
+      { id: "B3",  sol: "Si",  jianpu: "7̣", midi: 59, bg: "#fef2c7", bd: "#ecd482" },
+      { id: "C4",  sol: "Do",  jianpu: "1", midi: 60, bg: "#fdf5c4", bd: "#e7d277" },
+      { id: "D4",  sol: "Re",  jianpu: "2", midi: 62, bg: "#eaf5ce", bd: "#c4de8c" },
+      { id: "E4",  sol: "Mi",  jianpu: "3", midi: 64, bg: "#daf3e0", bd: "#a0d8ae" },
+      { id: "F4",  sol: "Fa",  jianpu: "4", midi: 65, bg: "#d5f1ec", bd: "#94d4c9" },
+      { id: "G4",  sol: "Sol", jianpu: "5", midi: 67, bg: "#d5eef8", bd: "#95cee4" },
+      { id: "A4",  sol: "La",  jianpu: "6", midi: 69, bg: "#ddeaff", bd: "#a6c5f5" },
+      { id: "B4",  sol: "Si",  jianpu: "7", midi: 71, bg: "#e7e3ff", bd: "#beb3f5" },
+      { id: "C5",  sol: "Do",  jianpu: "1̇", midi: 72, bg: "#f1e3ff", bd: "#d2b2f2" },
+      { id: "D5",  sol: "Re",  jianpu: "2̇", midi: 74, bg: "#fae3f6", bd: "#e6b2de" },
+      { id: "E5",  sol: "Mi",  jianpu: "3̇", midi: 76, bg: "#fde4ee", bd: "#efb3cb" },
+      { id: "F5",  sol: "Fa",  jianpu: "4̇", midi: 77, bg: "#fde6e2", bd: "#f0b8ae" },
+      { id: "G5",  sol: "Sol", jianpu: "5̇", midi: 79, bg: "#fdecd9", bd: "#efc9a0" },
+      { id: "A5",  sol: "La",  jianpu: "6̇", midi: 81, bg: "#fcf4cf", bd: "#e8d788" },
+      { id: "B5",  sol: "Si",  jianpu: "7̇", midi: 83, bg: "#e8f5d5", bd: "#c0dc96" },
+    ];
+
+    const BLACK_KEYS = [
+      { id: "G#3", afterIdx: 0,  midi: 56 },
+      { id: "A#3", afterIdx: 1,  midi: 58 },
+      { id: "C#4", afterIdx: 3,  midi: 61 },
+      { id: "D#4", afterIdx: 4,  midi: 63 },
+      { id: "F#4", afterIdx: 6,  midi: 66 },
+      { id: "G#4", afterIdx: 7,  midi: 68 },
+      { id: "A#4", afterIdx: 8,  midi: 70 },
+      { id: "C#5", afterIdx: 10, midi: 73 },
+      { id: "D#5", afterIdx: 11, midi: 75 },
+      { id: "F#5", afterIdx: 13, midi: 78 },
+      { id: "G#5", afterIdx: 14, midi: 80 },
+      { id: "A#5", afterIdx: 15, midi: 82 },
+    ];
+
+    const KEY_MAP = Object.fromEntries([...WHITE_KEYS, ...BLACK_KEYS].map(k => [k.id, k]));
+
+    const SONGS = [
+      {
+        id: "twinkle",
+        title: "小星星",
+        level: "★☆☆ 入门",
+        defaultBpm: 56,
+        rows: [
+          {
+            section: "第 1 句",
+            tip: "找到中间淡黄色的 Do，连按两下再跳到淡蓝色的 Sol。",
+            notes: [
+              { beat: 0, dur: 1, note: "C4", lyric: "一" },
+              { beat: 1, dur: 1, note: "C4", lyric: "闪" },
+              { beat: 2, dur: 1, note: "G4", lyric: "一" },
+              { beat: 3, dur: 1, note: "G4", lyric: "闪" },
+              { beat: 4, dur: 1, note: "A4", lyric: "亮" },
+              { beat: 5, dur: 1, note: "A4", lyric: "晶" },
+              { beat: 6, dur: 2, note: "G4", lyric: "晶" },
+            ]
+          },
+          {
+            section: "第 2 句",
+            tip: "顺着白键往左一路下楼梯：Fa → Mi → Re → Do。",
+            notes: [
+              { beat: 0, dur: 1, note: "F4", lyric: "满" },
+              { beat: 1, dur: 1, note: "F4", lyric: "天" },
+              { beat: 2, dur: 1, note: "E4", lyric: "都" },
+              { beat: 3, dur: 1, note: "E4", lyric: "是" },
+              { beat: 4, dur: 1, note: "D4", lyric: "小" },
+              { beat: 5, dur: 1, note: "D4", lyric: "星" },
+              { beat: 6, dur: 2, note: "C4", lyric: "星" },
+            ]
+          },
+          {
+            section: "第 3 句",
+            tip: "从 Sol 往左一步步走，最后的 Re 按住两拍。",
+            notes: [
+              { beat: 0, dur: 1, note: "G4", lyric: "挂" },
+              { beat: 1, dur: 1, note: "G4", lyric: "在" },
+              { beat: 2, dur: 1, note: "F4", lyric: "天" },
+              { beat: 3, dur: 1, note: "F4", lyric: "空" },
+              { beat: 4, dur: 1, note: "E4", lyric: "放" },
+              { beat: 5, dur: 1, note: "E4", lyric: "光" },
+              { beat: 6, dur: 2, note: "D4", lyric: "明" },
+            ]
+          },
+          {
+            section: "第 4 句",
+            tip: "和第 3 句完全一样，放松手腕跟着拍子走。",
+            notes: [
+              { beat: 0, dur: 1, note: "G4", lyric: "好" },
+              { beat: 1, dur: 1, note: "G4", lyric: "像" },
+              { beat: 2, dur: 1, note: "F4", lyric: "许" },
+              { beat: 3, dur: 1, note: "F4", lyric: "多" },
+              { beat: 4, dur: 1, note: "E4", lyric: "小" },
+              { beat: 5, dur: 1, note: "E4", lyric: "眼" },
+              { beat: 6, dur: 2, note: "D4", lyric: "睛" },
+            ]
+          },
+          {
+            section: "第 5 句",
+            tip: "回到第 1 句！其实整首歌只需要背 4 句。",
+            notes: [
+              { beat: 0, dur: 1, note: "C4", lyric: "一" },
+              { beat: 1, dur: 1, note: "C4", lyric: "闪" },
+              { beat: 2, dur: 1, note: "G4", lyric: "一" },
+              { beat: 3, dur: 1, note: "G4", lyric: "闪" },
+              { beat: 4, dur: 1, note: "A4", lyric: "亮" },
+              { beat: 5, dur: 1, note: "A4", lyric: "晶" },
+              { beat: 6, dur: 2, note: "G4", lyric: "晶" },
+            ]
+          },
+          {
+            section: "尾声",
+            tip: "落回黄色 Do 按住两拍，稳稳收尾。",
+            notes: [
+              { beat: 0, dur: 1, note: "F4", lyric: "满" },
+              { beat: 1, dur: 1, note: "F4", lyric: "天" },
+              { beat: 2, dur: 1, note: "E4", lyric: "都" },
+              { beat: 3, dur: 1, note: "E4", lyric: "是" },
+              { beat: 4, dur: 1, note: "D4", lyric: "小" },
+              { beat: 5, dur: 1, note: "D4", lyric: "星" },
+              { beat: 6, dur: 2, note: "C4", lyric: "星" },
+            ]
+          }
+        ]
+      },
+      {
+        id: "tiger",
+        title: "两只老虎",
+        level: "★☆☆ 入门",
+        defaultBpm: 56,
+        rows: [
+          {
+            section: "第 1 句",
+            tip: "从 Do 往右走三步再回到 Do，连弹两遍。",
+            notes: [
+              { beat: 0, dur: 1, note: "C4", lyric: "两" },
+              { beat: 1, dur: 1, note: "D4", lyric: "只" },
+              { beat: 2, dur: 1, note: "E4", lyric: "老" },
+              { beat: 3, dur: 1, note: "C4", lyric: "虎" },
+              { beat: 4, dur: 1, note: "C4", lyric: "两" },
+              { beat: 5, dur: 1, note: "D4", lyric: "只" },
+              { beat: 6, dur: 1, note: "E4", lyric: "老" },
+              { beat: 7, dur: 1, note: "C4", lyric: "虎" },
+            ]
+          },
+          {
+            section: "第 2 句",
+            tip: "从 Mi 往右走：Mi → Fa → Sol，最后一个音按满两拍。",
+            notes: [
+              { beat: 0, dur: 1, note: "E4", lyric: "跑" },
+              { beat: 1, dur: 1, note: "F4", lyric: "得" },
+              { beat: 2, dur: 2, note: "G4", lyric: "快" },
+              { beat: 4, dur: 1, note: "E4", lyric: "跑" },
+              { beat: 5, dur: 1, note: "F4", lyric: "得" },
+              { beat: 6, dur: 2, note: "G4", lyric: "快" },
+            ]
+          },
+          {
+            section: "第 3 句",
+            tip: "前 4 个字稍微轻快（每字半拍），不熟就点「单行循环」练两遍。",
+            notes: [
+              { beat: 0,   dur: 0.5, note: "G4", lyric: "一" },
+              { beat: 0.5, dur: 0.5, note: "A4", lyric: "只" },
+              { beat: 1,   dur: 0.5, note: "G4", lyric: "没" },
+              { beat: 1.5, dur: 0.5, note: "F4", lyric: "有" },
+              { beat: 2,   dur: 1,   note: "E4", lyric: "耳" },
+              { beat: 3,   dur: 1,   note: "C4", lyric: "朵" },
+              { beat: 4,   dur: 0.5, note: "G4", lyric: "一" },
+              { beat: 4.5, dur: 0.5, note: "A4", lyric: "只" },
+              { beat: 5,   dur: 0.5, note: "G4", lyric: "没" },
+              { beat: 5.5, dur: 0.5, note: "F4", lyric: "有" },
+              { beat: 6,   dur: 1,   note: "E4", lyric: "尾" },
+              { beat: 7,   dur: 1,   note: "C4", lyric: "巴" },
+            ]
+          },
+          {
+            section: "尾声",
+            tip: "留意「奇」字下方带点，往左跳到最左边低音 Sol，再回到 Do。",
+            notes: [
+              { beat: 0, dur: 1, note: "D4", lyric: "真" },
+              { beat: 1, dur: 1, note: "G3", lyric: "奇" },
+              { beat: 2, dur: 2, note: "C4", lyric: "怪" },
+              { beat: 4, dur: 1, note: "D4", lyric: "真" },
+              { beat: 5, dur: 1, note: "G3", lyric: "奇" },
+              { beat: 6, dur: 2, note: "C4", lyric: "怪" },
+            ]
+          }
+        ]
+      },
+      {
+        id: "friends",
+        title: "找朋友",
+        level: "★★☆ 欢快",
+        defaultBpm: 58,
+        rows: [
+          {
+            section: "前半段",
+            tip: "节奏轻快（每字半拍），「到」上方带点，往右跳到高音 Do 再顺着下来。",
+            notes: [
+              { beat: 0,   dur: 0.5, note: "G4", lyric: "找" },
+              { beat: 0.5, dur: 0.5, note: "A4", lyric: "呀" },
+              { beat: 1,   dur: 0.5, note: "G4", lyric: "找" },
+              { beat: 1.5, dur: 0.5, note: "A4", lyric: "呀" },
+              { beat: 2,   dur: 0.5, note: "G4", lyric: "找" },
+              { beat: 2.5, dur: 0.5, note: "A4", lyric: "朋" },
+              { beat: 3,   dur: 1,   note: "G4", lyric: "友" },
+              { beat: 4,   dur: 0.5, note: "G4", lyric: "找" },
+              { beat: 4.5, dur: 0.5, note: "C5", lyric: "到" },
+              { beat: 5,   dur: 0.5, note: "B4", lyric: "一" },
+              { beat: 5.5, dur: 0.5, note: "A4", lyric: "个" },
+              { beat: 6,   dur: 0.5, note: "G4", lyric: "好" },
+              { beat: 6.5, dur: 0.5, note: "G4", lyric: "朋" },
+              { beat: 7,   dur: 1,   note: "E4", lyric: "友" },
+            ]
+          },
+          {
+            section: "后半段",
+            tip: "「敬个礼呀握握手」在 Sol 和 Mi 之间轻跳，最后落回 Do 结束。",
+            notes: [
+              { beat: 0,   dur: 0.5, note: "G4", lyric: "敬" },
+              { beat: 0.5, dur: 0.5, note: "G4", lyric: "个" },
+              { beat: 1,   dur: 0.5, note: "E4", lyric: "礼" },
+              { beat: 1.5, dur: 0.5, note: "E4", lyric: "呀" },
+              { beat: 2,   dur: 0.5, note: "G4", lyric: "握" },
+              { beat: 2.5, dur: 0.5, note: "G4", lyric: "握" },
+              { beat: 3,   dur: 1,   note: "E4", lyric: "手" },
+              { beat: 4,   dur: 0.5, note: "D4", lyric: "你" },
+              { beat: 4.5, dur: 0.5, note: "F4", lyric: "是" },
+              { beat: 5,   dur: 0.5, note: "E4", lyric: "我" },
+              { beat: 5.5, dur: 0.5, note: "D4", lyric: "的" },
+              { beat: 6,   dur: 0.5, note: "C4", lyric: "好" },
+              { beat: 6.5, dur: 0.5, note: "E4", lyric: "朋" },
+              { beat: 7,   dur: 1,   note: "C4", lyric: "友" },
+            ]
+          }
+        ]
+      }
+    ];
+
+    // --- Audio Engine ---
+    let audioCtx = null;
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+    function midiToFreq(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+
+    function playTone(noteId, when, durationSec) {
+      const k = KEY_MAP[noteId];
+      if (!k) return;
+      const ctx = ensureAudio();
+      const t = Math.max(when, ctx.currentTime);
+      const osc = ctx.createOscillator();
+      const osc2 = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const g2 = ctx.createGain();
+      osc.type = "triangle";
+      osc2.type = "sine";
+      const freq = midiToFreq(k.midi);
+      osc.frequency.setValueAtTime(freq, t);
+      osc2.frequency.setValueAtTime(freq * 2, t);
+      g2.gain.setValueAtTime(0.16, t);
+
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.3, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.2, durationSec * 0.95));
+
+      osc.connect(gain);
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc2.start(t);
+      osc.stop(t + durationSec + 0.06);
+      osc2.stop(t + durationSec + 0.06);
+    }
+
+    function playClick(when, isAccent) {
+      const ctx = ensureAudio();
+      const t = Math.max(when, ctx.currentTime);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(isAccent ? 1150 : 820, t);
+      gain.gain.setValueAtTime(isAccent ? 0.18 : 0.1, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.045);
+    }
+
+    // --- State ---
+    let currentSong = SONGS[0];
+    let currentRowIdx = 0;
+    let bpm = currentSong.defaultBpm;
+    let loopRow = false;
+    let isPlaying = false;
+    let isFinished = false;
+    let rafId = null;
+    let playStartAudioTime = 0;
+    let totalCountInBeats = 0;
+    let songStartRow = 0;
+    let scheduledEvents = new Set();
+
+    // --- DOM ---
+    const songSelect = document.getElementById("songSelect");
+    const songTitle = document.getElementById("songTitle");
+    const songMetaText = document.getElementById("songMetaText");
+    const masteredBtn = document.getElementById("masteredBtn");
+    const bpmSlider = document.getElementById("bpmSlider");
+    const bpmVal = document.getElementById("bpmVal");
+    const countInToggle = document.getElementById("countInToggle");
+    const metroToggle = document.getElementById("metroToggle");
+    const pianoToggle = document.getElementById("pianoToggle");
+    const jianpuToggle = document.getElementById("jianpuToggle");
+    const kbdToggle = document.getElementById("kbdToggle");
+    const kbdCard = document.getElementById("kbdCard");
+    const loopRowBtn = document.getElementById("loopRowBtn");
+    const playBtn = document.getElementById("playBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const optsBtn = document.getElementById("optsBtn");
+    const optsPopover = document.getElementById("optsPopover");
+    const sheetProgress = document.getElementById("sheetProgress");
+    const hideChantBtn = document.getElementById("hideChantBtn");
+    const notesTrack = document.getElementById("notesTrack");
+    const lyricsTrack = document.getElementById("lyricsTrack");
+    const playhead = document.getElementById("playhead");
+    const sectionTag = document.getElementById("sectionTag");
+    const chantList = document.getElementById("chantList");
+    const keyboardEl = document.getElementById("keyboard");
+    const beatDots = [1, 2, 3, 4].map(i => document.getElementById("b" + i));
+
+    function formatSolfegeHtml(k) {
+      if (!k) return "";
+      const topDot = k.midi >= 72 ? '<span class="oct-dot">•</span>' : "";
+      const botDot = k.midi < 60 ? '<span class="oct-dot">•</span>' : "";
+      return `<span class="sol-wrap">${topDot}<span>${k.sol}</span>${botDot}</span>`;
+    }
+
+    function renderKeyboard() {
+      keyboardEl.innerHTML = "";
+      WHITE_KEYS.forEach((k) => {
+        const div = document.createElement("div");
+        div.className = "white-key";
+        div.dataset.note = k.id;
+        div.style.background = `linear-gradient(180deg, #fffdf9 10%, ${k.bg} 100%)`;
+        div.innerHTML = `<span class="wk-sol">${formatSolfegeHtml(k)}</span>`;
+        div.addEventListener("mousedown", () => {
+          playTone(k.id, ensureAudio().currentTime, 0.55);
+          div.classList.add("active");
+          setTimeout(() => div.classList.remove("active"), 180);
+        });
+        keyboardEl.appendChild(div);
+      });
+      const whitePct = 100 / WHITE_KEYS.length;
+      BLACK_KEYS.forEach((bk) => {
+        const div = document.createElement("div");
+        div.className = "black-key";
+        div.dataset.note = bk.id;
+        div.style.left = `calc(${(bk.afterIdx + 1) * whitePct}% - 1.65%)`;
+        div.addEventListener("mousedown", (e) => {
+          e.stopPropagation();
+          playTone(bk.id, ensureAudio().currentTime, 0.55);
+          div.classList.add("active");
+          setTimeout(() => div.classList.remove("active"), 180);
+        });
+        keyboardEl.appendChild(div);
+      });
+    }
+
+    function setKeyHighlight(activeNote) {
+      keyboardEl.querySelectorAll(".active").forEach(el => el.classList.remove("active"));
+      if (activeNote) {
+        const el = keyboardEl.querySelector(`[data-note="${activeNote}"]`);
+        if (el) el.classList.add("active");
+      }
+    }
+
+    function renderFullChantMap(activeRowIdx, activeNoteIdx) {
+      chantList.innerHTML = "";
+      currentSong.rows.forEach((row, rIdx) => {
+        const rowEl = document.createElement("div");
+        rowEl.className = "chant-row" + (rIdx === activeRowIdx ? " current" : "");
+        rowEl.onclick = () => {
+          const wasPlaying = isPlaying;
+          stopPlayback();
+          renderRow(rIdx);
+          if (wasPlaying) startPlayback();
+        };
+
+        const numEl = document.createElement("span");
+        numEl.className = "chant-num";
+        numEl.textContent = String(rIdx + 1).padStart(2, "0");
+        rowEl.appendChild(numEl);
+
+        const bodyEl = document.createElement("div");
+        bodyEl.className = "chant-body";
+
+        const bar1Lyrics = row.notes.filter(n => n.beat < 4).map(n => n.lyric).join("");
+        const bar2Lyrics = row.notes.filter(n => n.beat >= 4).map(n => n.lyric).join("");
+        const lyricEl = document.createElement("div");
+        lyricEl.className = "chant-lyric-preview";
+        lyricEl.textContent = bar2Lyrics ? `${bar1Lyrics}　${bar2Lyrics}` : bar1Lyrics;
+        bodyEl.appendChild(lyricEl);
+
+        const pillsWrap = document.createElement("div");
+        pillsWrap.className = "chant-pills";
+        let bar2Added = false;
+        row.notes.forEach((n, nIdx) => {
+          if (!bar2Added && n.beat >= 4 && nIdx > 0) {
+            bar2Added = true;
+            const sep = document.createElement("span");
+            sep.className = "chant-sep";
+            sep.textContent = "|";
+            pillsWrap.appendChild(sep);
+          }
+          const k = KEY_MAP[n.note];
+          const pill = document.createElement("span");
+          pill.className = "chant-pill" + (n.dur >= 2 ? " long" : "") + (rIdx === activeRowIdx && nIdx === activeNoteIdx ? " active" : "");
+          pill.dataset.r = rIdx;
+          pill.dataset.n = nIdx;
+          pill.style.background = k ? k.bg : "#efeae0";
+          pill.style.borderColor = k ? k.bd : "transparent";
+          pill.innerHTML = formatSolfegeHtml(k);
+          pill.onclick = (e) => {
+            e.stopPropagation();
+            playTone(n.note, ensureAudio().currentTime, 0.55);
+            if (rIdx !== currentRowIdx) renderRow(rIdx);
+            setKeyHighlight(n.note);
+          };
+          pillsWrap.appendChild(pill);
+        });
+        bodyEl.appendChild(pillsWrap);
+        rowEl.appendChild(bodyEl);
+
+        chantList.appendChild(rowEl);
+      });
+    }
+
+    function updatePlayBtnLabel() {
+      if (isPlaying) {
+        playBtn.textContent = "⏸ 暂停";
+        playBtn.classList.add("playing");
+      } else if (isFinished) {
+        playBtn.textContent = "▶ 再来一遍";
+        playBtn.classList.remove("playing");
+      } else if (currentRowIdx > 0) {
+        playBtn.textContent = `▶ 从第 ${currentRowIdx + 1} 句`;
+        playBtn.classList.remove("playing");
+      } else {
+        playBtn.textContent = "▶ 开始跟练";
+        playBtn.classList.remove("playing");
+      }
+    }
+
+    function renderRow(rowIdx) {
+      currentRowIdx = rowIdx;
+      isFinished = false;
+      const row = currentSong.rows[rowIdx];
+      sectionTag.textContent = row.section;
+      sheetProgress.textContent = `${rowIdx + 1} / ${currentSong.rows.length}`;
+
+      notesTrack.innerHTML = '<div class="bar-divider"></div>';
+      lyricsTrack.innerHTML = '<div class="bar-divider"></div>';
+      const showJp = jianpuToggle.checked;
+      row.notes.forEach((n, idx) => {
+        const k = KEY_MAP[n.note];
+        const block = document.createElement("div");
+        block.className = "note-block";
+        block.dataset.idx = idx;
+        block.style.left = `calc(${(n.beat / 8) * 100}% + 4px)`;
+        block.style.width = `calc(${(n.dur / 8) * 100}% - 8px)`;
+        block.style.background = k ? k.bg : "#efeae0";
+        block.style.borderColor = k ? k.bd : "transparent";
+        block.innerHTML = `
+          ${showJp ? `<div class="note-jianpu">${k ? k.jianpu : ""}</div>` : ""}
+          <div class="note-solfege" style="font-size:${showJp ? "19px" : "25px"}">${k ? formatSolfegeHtml(k) : n.note}</div>
+        `;
+        block.onclick = () => {
+          playTone(n.note, ensureAudio().currentTime, 0.55);
+          setKeyHighlight(n.note);
+        };
+        notesTrack.appendChild(block);
+
+        const lyricCell = document.createElement("div");
+        lyricCell.className = "lyric-cell";
+        lyricCell.dataset.idx = idx;
+        lyricCell.style.left = `${(n.beat / 8) * 100}%`;
+        lyricCell.style.width = `${(n.dur / 8) * 100}%`;
+        lyricCell.textContent = n.lyric;
+        lyricsTrack.appendChild(lyricCell);
+      });
+
+      renderFullChantMap(rowIdx, -1);
+      setKeyHighlight(null);
+      updatePlayBtnLabel();
+    }
+
+    // --- Local Progress Persistence ---
+    const PROGRESS_KEY = "rainbow_keys_progress_v1";
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+    function saveProgress(data) {
+      try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(data)); } catch {}
+    }
+    function getSongProgress(songId) {
+      const all = loadProgress();
+      return all[songId] || { count: 0, mastered: false };
+    }
+    function updateSongProgress(songId, patch) {
+      const all = loadProgress();
+      all[songId] = { ...(all[songId] || { count: 0, mastered: false }), ...patch };
+      saveProgress(all);
+      refreshSongSelectLabels();
+      refreshSongMeta();
+    }
+
+    function refreshSongSelectLabels() {
+      Array.from(songSelect.options).forEach(opt => {
+        const s = SONGS.find(item => item.id === opt.value);
+        if (!s) return;
+        const p = getSongProgress(s.id);
+        opt.textContent = p.mastered ? `✓ ${s.title}` : s.title;
+      });
+    }
+
+    function formatSongMeta(song) {
+      const uniqueNotes = new Set();
+      let hasBlack = false;
+      song.rows.forEach(r => r.notes.forEach(n => {
+        uniqueNotes.add(n.note);
+        if (n.note.includes("#")) hasBlack = true;
+      }));
+      const keyDesc = hasBlack
+        ? `共 ${uniqueNotes.size} 颗键（含黑键）`
+        : `只用 ${uniqueNotes.size} 颗白键`;
+      const p = getSongProgress(song.id);
+      return `${song.level} · ${keyDesc} · 已练 ${p.count} 遍`;
+    }
+
+    function refreshSongMeta() {
+      songMetaText.textContent = formatSongMeta(currentSong);
+      const p = getSongProgress(currentSong.id);
+      masteredBtn.classList.toggle("done", p.mastered);
+      masteredBtn.textContent = p.mastered ? "✓ 已学会" : "○ 标记已学会";
+    }
+
+    function loadSong(songId) {
+      stopPlayback();
+      currentSong = SONGS.find(s => s.id === songId) || SONGS[0];
+      bpm = currentSong.defaultBpm;
+      bpmSlider.value = bpm;
+      bpmVal.textContent = `${bpm} 拍`;
+      songTitle.textContent = currentSong.title;
+      refreshSongMeta();
+      renderRow(0);
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+      playhead.style.display = "none";
+      beatDots.forEach(d => d.classList.remove("on"));
+      notesTrack.querySelectorAll(".note-block.active").forEach(b => b.classList.remove("active"));
+      lyricsTrack.querySelectorAll(".lyric-cell.active").forEach(l => l.classList.remove("active"));
+      chantList.querySelectorAll(".chant-pill.active").forEach(p => p.classList.remove("active"));
+      scheduledEvents.clear();
+      updatePlayBtnLabel();
+    }
+
+    function startPlayback() {
+      if (isFinished) {
+        renderRow(0);
+      }
+      const ctx = ensureAudio();
+      isPlaying = true;
+      isFinished = false;
+      updatePlayBtnLabel();
+      scheduledEvents.clear();
+      totalCountInBeats = countInToggle.checked ? 4 : 0;
+      songStartRow = currentRowIdx;
+      playStartAudioTime = ctx.currentTime + 0.08;
+      tick();
+    }
+
+    function tick() {
+      if (!isPlaying) return;
+      const ctx = ensureAudio();
+      const secPerBeat = 60 / bpm;
+      const elapsedSec = ctx.currentTime - playStartAudioTime;
+      const elapsedBeats = elapsedSec / secPerBeat;
+      const lookaheadBeats = (elapsedSec + 0.18) / secPerBeat;
+      const maxBeat = Math.floor(lookaheadBeats);
+
+      for (let b = Math.max(0, Math.floor(elapsedBeats)); b <= maxBeat; b++) {
+        const key = `metro:${b}`;
+        if (!scheduledEvents.has(key)) {
+          scheduledEvents.add(key);
+          const when = playStartAudioTime + b * secPerBeat;
+          if (b < totalCountInBeats || metroToggle.checked) {
+            playClick(when, b % 4 === 0);
+          }
+        }
+      }
+
+      if (lookaheadBeats >= totalCountInBeats) {
+        const songBeats = lookaheadBeats - totalCountInBeats;
+        const rowsPlayed = Math.floor(songBeats / 8);
+        const targetRow = loopRow ? songStartRow : songStartRow + rowsPlayed;
+        if (targetRow < currentSong.rows.length) {
+          const row = currentSong.rows[targetRow];
+          const rowBaseBeat = totalCountInBeats + rowsPlayed * 8;
+          row.notes.forEach((n, idx) => {
+            const absBeat = rowBaseBeat + n.beat;
+            if (absBeat <= lookaheadBeats && absBeat >= elapsedBeats - 0.05) {
+              const evKey = `note:${rowsPlayed}:${idx}`;
+              if (!scheduledEvents.has(evKey)) {
+                scheduledEvents.add(evKey);
+                if (pianoToggle.checked) {
+                  playTone(n.note, playStartAudioTime + absBeat * secPerBeat, n.dur * secPerBeat);
+                }
+              }
+            }
+          });
+        }
+      }
+
+      if (elapsedBeats < 0) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      if (elapsedBeats < totalCountInBeats) {
+        const cBeat = Math.floor(elapsedBeats) % 4;
+        sectionTag.textContent = `预备 ${cBeat + 1}`;
+        beatDots.forEach((d, i) => d.classList.toggle("on", i === cBeat));
+        playhead.style.display = "none";
+      } else {
+        const songBeat = elapsedBeats - totalCountInBeats;
+        const rowsPlayed = Math.floor(songBeat / 8);
+        const beatInRow = songBeat % 8;
+        const targetRow = loopRow ? songStartRow : songStartRow + rowsPlayed;
+
+        if (targetRow >= currentSong.rows.length) {
+          isFinished = true;
+          const p = getSongProgress(currentSong.id);
+          updateSongProgress(currentSong.id, { count: p.count + 1 });
+          stopPlayback();
+          sectionTag.textContent = "完成 ✓";
+          return;
+        }
+
+        if (targetRow !== currentRowIdx) {
+          renderRow(targetRow);
+        }
+
+        const row = currentSong.rows[currentRowIdx];
+        sectionTag.textContent = row.section;
+
+        const beatInBar = Math.floor(beatInRow) % 4;
+        beatDots.forEach((d, i) => d.classList.toggle("on", i === beatInBar));
+
+        const trackRect = notesTrack.getBoundingClientRect();
+        const wrapRect = notesTrack.parentElement.getBoundingClientRect();
+        const leftPx = (trackRect.left - wrapRect.left) + (beatInRow / 8) * trackRect.width;
+        playhead.style.display = "block";
+        playhead.style.left = `${leftPx}px`;
+
+        let activeIdx = -1;
+        for (let i = 0; i < row.notes.length; i++) {
+          const n = row.notes[i];
+          if (beatInRow >= n.beat && beatInRow < n.beat + n.dur) {
+            activeIdx = i;
+            break;
+          }
+        }
+
+        notesTrack.querySelectorAll(".note-block").forEach((b, idx) => {
+          b.classList.toggle("active", idx === activeIdx);
+        });
+        lyricsTrack.querySelectorAll(".lyric-cell").forEach((l, idx) => {
+          l.classList.toggle("active", idx === activeIdx);
+        });
+        chantList.querySelectorAll(".chant-pill").forEach((p) => {
+          p.classList.toggle(
+            "active",
+            Number(p.dataset.r) === currentRowIdx && Number(p.dataset.n) === activeIdx
+          );
+        });
+
+        setKeyHighlight(activeIdx >= 0 ? row.notes[activeIdx].note : null);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // --- Wire UI ---
+    SONGS.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s.id;
+      opt.textContent = s.title;
+      songSelect.appendChild(opt);
+    });
+    refreshSongSelectLabels();
+    songSelect.onchange = () => loadSong(songSelect.value);
+    masteredBtn.onclick = () => {
+      const p = getSongProgress(currentSong.id);
+      updateSongProgress(currentSong.id, { mastered: !p.mastered });
+    };
+    bpmSlider.oninput = () => {
+      const wasPlaying = isPlaying;
+      stopPlayback();
+      bpm = Number(bpmSlider.value);
+      bpmVal.textContent = `${bpm} 拍`;
+      if (wasPlaying) startPlayback();
+    };
+    loopRowBtn.onclick = () => {
+      loopRow = !loopRow;
+      loopRowBtn.classList.toggle("active", loopRow);
+    };
+    playBtn.onclick = () => (isPlaying ? stopPlayback() : startPlayback());
+    resetBtn.onclick = () => {
+      stopPlayback();
+      renderRow(0);
+      optsPopover.classList.remove("open");
+    };
+    jianpuToggle.onchange = () => renderRow(currentRowIdx);
+    kbdToggle.onchange = () => {
+      kbdCard.style.display = kbdToggle.checked ? "block" : "none";
+    };
+    hideChantBtn.onclick = () => {
+      const hidden = chantList.classList.toggle("hide-chant");
+      hideChantBtn.classList.toggle("active", hidden);
+      hideChantBtn.textContent = hidden ? "背谱自测：已遮住（悬停偷看）" : "背谱自测：遮住口诀";
+    };
+    optsBtn.onclick = (e) => {
+      e.stopPropagation();
+      optsPopover.classList.toggle("open");
+    };
+    document.addEventListener("click", (e) => {
+      if (!optsPopover.contains(e.target) && e.target !== optsBtn) {
+        optsPopover.classList.remove("open");
+      }
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Space" && e.target.tagName !== "INPUT" && e.target.tagName !== "SELECT") {
+        e.preventDefault();
+        isPlaying ? stopPlayback() : startPlayback();
+      }
+    });
+
+    renderKeyboard();
+    loadSong(SONGS[0].id);
+  </script>
+</body>
+</html>

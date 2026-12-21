@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "jingle_bells",
+  "title": "铃儿响叮当",
+  "stage": "L2",
+  "level": "★★☆ 进阶",
+  "status": "verified",
+  "license": "public-domain",
+  "source": "James Lord Pierpont《Jingle Bells》（1857年）C大调标准副歌简谱",
+  "timeSignature": "4/4",
+  "beatsPerBar": 4,
+  "barsPerRow": 2,
+  "defaultBpm": 60,
+  "listenBpm": 96,
+  "rows": [
+    {
+      "section": "第 1 句",
+      "group": "副歌前半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 2, "dur": 2, "note": "E4", "lyric": "当" },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 6, "dur": 2, "note": "E4", "lyric": "当" }
+      ]
+    },
+    {
+      "section": "第 2 句",
+      "group": "副歌前半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "铃" },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "儿" },
+        { "beat": 2, "dur": 1.5, "note": "C4", "lyric": "响" },
+        { "beat": 3.5, "dur": 0.5, "note": "D4", "lyric": "叮" },
+        { "beat": 4, "dur": 4, "note": "E4", "lyric": "当" }
+      ]
+    },
+    {
+      "section": "第 3 句",
+      "group": "副歌前半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "F4", "lyric": "我" },
+        { "beat": 1, "dur": 1, "note": "F4", "lyric": "们" },
+        { "beat": 2, "dur": 1.5, "note": "F4", "lyric": "滑" },
+        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "雪" },
+        { "beat": 4, "dur": 1, "note": "F4", "lyric": "多" },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "快" },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "乐" },
+        { "beat": 7, "dur": 0.5, "note": "E4", "lyric": "我" },
+        { "beat": 7.5, "dur": 0.5, "note": "E4", "lyric": "们" }
+      ]
+    },
+    {
+      "section": "第 4 句",
+      "group": "副歌前半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "坐" },
+        { "beat": 1, "dur": 1, "note": "D4", "lyric": "在" },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "雪" },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "橇" },
+        { "beat": 4, "dur": 2, "note": "D4", "lyric": "上" },
+        { "beat": 6, "dur": 2, "note": "G4", "lyric": "嘿" }
+      ]
+    },
+    {
+      "section": "第 5 句",
+      "group": "副歌后半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 2, "dur": 2, "note": "E4", "lyric": "当" },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "叮" },
+        { "beat": 6, "dur": 2, "note": "E4", "lyric": "当" }
+      ]
+    },
+    {
+      "section": "第 6 句",
+      "group": "副歌后半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "铃" },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "儿" },
+        { "beat": 2, "dur": 1.5, "note": "C4", "lyric": "响" },
+        { "beat": 3.5, "dur": 0.5, "note": "D4", "lyric": "叮" },
+        { "beat": 4, "dur": 4, "note": "E4", "lyric": "当" }
+      ]
+    },
+    {
+      "section": "第 7 句",
+      "group": "副歌后半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "F4", "lyric": "我" },
+        { "beat": 1, "dur": 1, "note": "F4", "lyric": "们" },
+        { "beat": 2, "dur": 1.5, "note": "F4", "lyric": "滑" },
+        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "雪" },
+        { "beat": 4, "dur": 1, "note": "F4", "lyric": "多" },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "快" },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "乐" },
+        { "beat": 7, "dur": 0.5, "note": "E4", "lyric": "我" },
+        { "beat": 7.5, "dur": 0.5, "note": "E4", "lyric": "们" }
+      ]
+    },
+    {
+      "section": "尾声",
+      "group": "副歌后半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "G4", "lyric": "坐" },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "在" },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "雪" },
+        { "beat": 3, "dur": 1, "note": "D4", "lyric": "橇" },
+        { "beat": 4, "dur": 4, "note": "C4", "lyric": "上" }
+      ]
+    }
+  ]
+}

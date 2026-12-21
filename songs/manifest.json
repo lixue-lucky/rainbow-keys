@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "songs": [
+    { "id": "twinkle", "file": "songs/twinkle.json" },
+    { "id": "tiger", "file": "songs/tiger.json" },
+    { "id": "friends", "file": "songs/friends.json" },
+    { "id": "happy_birthday", "file": "songs/happy_birthday.json" },
+    { "id": "ode_to_joy", "file": "songs/ode_to_joy.json" },
+    { "id": "jingle_bells", "file": "songs/jingle_bells.json" },
+    { "id": "fur_elise", "file": "songs/fur_elise.json" }
+  ]
+}

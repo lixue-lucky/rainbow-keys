@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "ode_to_joy",
+  "title": "欢乐颂",
+  "stage": "L1",
+  "level": "★☆☆ 入门",
+  "status": "verified",
+  "license": "public-domain",
+  "source": "贝多芬第九交响曲第四乐章《Ode to Joy》Op. 125 C大调标准旋律（纯器乐版）",
+  "timeSignature": "4/4",
+  "beatsPerBar": 4,
+  "barsPerRow": 2,
+  "defaultBpm": 58,
+  "listenBpm": 96,
+  "rows": [
+    {
+      "section": "第 1 句",
+      "group": "主题 A",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "F4", "lyric": "" },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 7, "dur": 1, "note": "D4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 2 句",
+      "group": "主题 A",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 4, "dur": 1.5, "note": "E4", "lyric": "" },
+        { "beat": 5.5, "dur": 0.5, "note": "D4", "lyric": "" },
+        { "beat": 6, "dur": 2, "note": "D4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 3 句",
+      "group": "主题 A'",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "F4", "lyric": "" },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 7, "dur": 1, "note": "D4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 4 句",
+      "group": "主题 A'",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 4, "dur": 1.5, "note": "D4", "lyric": "" },
+        { "beat": 5.5, "dur": 0.5, "note": "C4", "lyric": "" },
+        { "beat": 6, "dur": 2, "note": "C4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 5 句",
+      "group": "中段 B",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 4, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 5, "dur": 0.5, "note": "E4", "lyric": "" },
+        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "" },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 7, "dur": 1, "note": "C4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 6 句",
+      "group": "中段 B",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 1, "dur": 0.5, "note": "E4", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "F4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 4, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 6, "dur": 2, "note": "G3", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 7 句",
+      "group": "再现 A'",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "F4", "lyric": "" },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 7, "dur": 1, "note": "D4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "尾声",
+      "group": "再现 A'",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "" },
+        { "beat": 4, "dur": 1.5, "note": "D4", "lyric": "" },
+        { "beat": 5.5, "dur": 0.5, "note": "C4", "lyric": "" },
+        { "beat": 6, "dur": 2, "note": "C4", "lyric": "" }
+      ]
+    }
+  ]
+}
