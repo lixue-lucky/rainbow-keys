@@ -6,7 +6,11 @@
     { "id": "friends", "file": "songs/friends.json" },
     { "id": "happy_birthday", "file": "songs/happy_birthday.json" },
     { "id": "ode_to_joy", "file": "songs/ode_to_joy.json" },
+    { "id": "lullaby", "file": "songs/lullaby.json" },
     { "id": "jingle_bells", "file": "songs/jingle_bells.json" },
-    { "id": "fur_elise", "file": "songs/fur_elise.json" }
+    { "id": "fur_elise", "file": "songs/fur_elise.json" },
+    { "id": "greensleeves", "file": "songs/greensleeves.json" },
+    { "id": "swan_lake", "file": "songs/swan_lake.json" },
+    { "id": "turkish_march", "file": "songs/turkish_march.json" }
   ]
 }

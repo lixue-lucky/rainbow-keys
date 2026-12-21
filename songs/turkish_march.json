@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "turkish_march",
+  "title": "土耳其进行曲（主题）",
+  "stage": "L2",
+  "level": "★★☆ 进阶",
+  "status": "verified",
+  "license": "public-domain",
+  "source": "莫扎特第十一号钢琴奏鸣曲 K.331 第三乐章《Rondo Alla Turca》a小调主题（移低八度适配29键，每八分音符记1拍）",
+  "timeSignature": "4/4",
+  "beatsPerBar": 4,
+  "barsPerRow": 2,
+  "defaultBpm": 60,
+  "listenBpm": 100,
+  "rows": [
+    {
+      "section": "第 1 句",
+      "group": "主题前半",
+      "notes": [
+        { "beat": 2, "dur": 0.5, "note": "B3", "lyric": "" },
+        { "beat": 2.5, "dur": 0.5, "note": "A3", "lyric": "" },
+        { "beat": 3, "dur": 0.5, "note": "G#3", "lyric": "" },
+        { "beat": 3.5, "dur": 0.5, "note": "A3", "lyric": "" },
+        { "beat": 4, "dur": 2, "note": "C4", "lyric": "" },
+        { "beat": 6, "dur": 0.5, "note": "D4", "lyric": "" },
+        { "beat": 6.5, "dur": 0.5, "note": "C4", "lyric": "" },
+        { "beat": 7, "dur": 0.5, "note": "B3", "lyric": "" },
+        { "beat": 7.5, "dur": 0.5, "note": "C4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 2 句",
+      "group": "主题前半",
+      "notes": [
+        { "beat": 0, "dur": 2, "note": "E4", "lyric": "" },
+        { "beat": 2, "dur": 0.5, "note": "F4", "lyric": "" },
+        { "beat": 2.5, "dur": 0.5, "note": "E4", "lyric": "" },
+        { "beat": 3, "dur": 0.5, "note": "D#4", "lyric": "" },
+        { "beat": 3.5, "dur": 0.5, "note": "E4", "lyric": "" },
+        { "beat": 4, "dur": 0.5, "note": "B4", "lyric": "" },
+        { "beat": 4.5, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 5, "dur": 0.5, "note": "G#4", "lyric": "" },
+        { "beat": 5.5, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 6, "dur": 0.5, "note": "B4", "lyric": "" },
+        { "beat": 6.5, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 7, "dur": 0.5, "note": "G#4", "lyric": "" },
+        { "beat": 7.5, "dur": 0.5, "note": "A4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 3 句",
+      "group": "主题后半",
+      "notes": [
+        { "beat": 0, "dur": 2, "note": "C5", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "C5", "lyric": "" },
+        { "beat": 4, "dur": 1, "note": "B4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 6, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 7, "dur": 1, "note": "A4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 4 句",
+      "group": "主题后半",
+      "notes": [
+        { "beat": 0, "dur": 1, "note": "B4", "lyric": "" },
+        { "beat": 1, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 3, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 4, "dur": 1, "note": "B4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 6, "dur": 1, "note": "G4", "lyric": "" },
+        { "beat": 7, "dur": 1, "note": "F#4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "尾声",
+      "group": "主题后半",
+      "notes": [
+        { "beat": 0, "dur": 4, "note": "E4", "lyric": "" }
+      ]
+    }
+  ]
+}

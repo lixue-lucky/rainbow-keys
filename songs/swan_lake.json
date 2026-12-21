@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "swan_lake",
+  "title": "天鹅湖（主题）",
+  "stage": "L2",
+  "level": "★★☆ 进阶",
+  "status": "verified",
+  "license": "public-domain",
+  "source": "柴可夫斯基《天鹅湖》Op. 20 第二幕第10场主题（由b小调移至a小调，4/4拍纯器乐版）",
+  "timeSignature": "4/4",
+  "beatsPerBar": 4,
+  "barsPerRow": 2,
+  "defaultBpm": 52,
+  "listenBpm": 74,
+  "rows": [
+    {
+      "section": "第 1 句",
+      "group": "主题 A",
+      "notes": [
+        { "beat": 0, "dur": 2, "note": "E5", "lyric": "" },
+        { "beat": 2, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 2.5, "dur": 0.5, "note": "B4", "lyric": "" },
+        { "beat": 3, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 3.5, "dur": 0.5, "note": "D5", "lyric": "" },
+        { "beat": 4, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 5.5, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 6, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 7.5, "dur": 0.5, "note": "C5", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 2 句",
+      "group": "主题 A",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 2, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 2.5, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 3, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "" },
+        { "beat": 4, "dur": 2.5, "note": "A4", "lyric": "" },
+        { "beat": 6.5, "dur": 0.5, "note": "D5", "lyric": "" },
+        { "beat": 7, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 7.5, "dur": 0.5, "note": "B4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 3 句",
+      "group": "主题再现",
+      "notes": [
+        { "beat": 0, "dur": 2, "note": "E5", "lyric": "" },
+        { "beat": 2, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 2.5, "dur": 0.5, "note": "B4", "lyric": "" },
+        { "beat": 3, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 3.5, "dur": 0.5, "note": "D5", "lyric": "" },
+        { "beat": 4, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 5.5, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 6, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 7.5, "dur": 0.5, "note": "C5", "lyric": "" }
+      ]
+    },
+    {
+      "section": "尾声",
+      "group": "主题再现",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 2, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 2.5, "dur": 0.5, "note": "C5", "lyric": "" },
+        { "beat": 3, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "" },
+        { "beat": 4, "dur": 4, "note": "A4", "lyric": "" }
+      ]
+    }
+  ]
+}

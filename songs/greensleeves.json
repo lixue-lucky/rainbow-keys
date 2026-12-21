@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "greensleeves",
+  "title": "绿袖子",
+  "stage": "L2",
+  "level": "★★☆ 进阶",
+  "status": "verified",
+  "license": "public-domain",
+  "source": "16世纪英格兰传统公版民谣《Greensleeves》a小调3/4拍标准旋律（含#Fa、#Sol黑键）",
+  "timeSignature": "3/4",
+  "beatsPerBar": 3,
+  "barsPerRow": 2,
+  "defaultBpm": 56,
+  "listenBpm": 86,
+  "rows": [
+    {
+      "section": "第 1 句",
+      "group": "前半段",
+      "notes": [
+        { "beat": 2, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "D5", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 2 句",
+      "group": "前半段",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "F5", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "E5", "lyric": "" },
+        { "beat": 3, "dur": 2, "note": "D5", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "B4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 3 句",
+      "group": "前半段",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "G4", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "B4", "lyric": "" },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 4 句",
+      "group": "前半段",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "A4", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "G#4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 3, "dur": 2, "note": "B4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "G#4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 5 句",
+      "group": "后半段",
+      "notes": [
+        { "beat": 0, "dur": 2, "note": "E4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "A4", "lyric": "" },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "D5", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 6 句",
+      "group": "后半段",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "F5", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "E5", "lyric": "" },
+        { "beat": 3, "dur": 2, "note": "D5", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "B4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "第 7 句",
+      "group": "后半段",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "G4", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "A4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "B4", "lyric": "" },
+        { "beat": 3, "dur": 1.5, "note": "C5", "lyric": "" },
+        { "beat": 4.5, "dur": 0.5, "note": "B4", "lyric": "" },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "" }
+      ]
+    },
+    {
+      "section": "尾声",
+      "group": "后半段",
+      "notes": [
+        { "beat": 0, "dur": 1.5, "note": "G#4", "lyric": "" },
+        { "beat": 1.5, "dur": 0.5, "note": "F#4", "lyric": "" },
+        { "beat": 2, "dur": 1, "note": "G#4", "lyric": "" },
+        { "beat": 3, "dur": 3, "note": "A4", "lyric": "" }
+      ]
+    }
+  ]
+}
