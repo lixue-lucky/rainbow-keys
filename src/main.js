@@ -28,9 +28,12 @@ const countInToggle = document.getElementById("countInToggle");
 const metroToggle = document.getElementById("metroToggle");
 const pianoToggle = document.getElementById("pianoToggle");
 const jianpuToggle = document.getElementById("jianpuToggle");
+const fingerToggle = document.getElementById("fingerToggle");
 const kbdToggle = document.getElementById("kbdToggle");
 const kbdCard = document.getElementById("kbdCard");
 const loopRowBtn = document.getElementById("loopRowBtn");
+const loopSongBtn = document.getElementById("loopSongBtn");
+const listenBtn = document.getElementById("listenBtn");
 const playBtn = document.getElementById("playBtn");
 const resetBtn = document.getElementById("resetBtn");
 const optsBtn = document.getElementById("optsBtn");
@@ -57,18 +60,29 @@ const toastEl = document.getElementById("toast");
 const engine = new PlayerEngine({
   getAudioTime: () => audio.getCurrentTime(),
   audio,
-  onSongFinish: (song) => {
+  onSongFinish: (song, { isLoopWrap = false } = {}) => {
     const prev = storage.getProgress(song.id);
     storage.updateProgress(song.id, { count: prev.count + 1 });
     refreshSongSelect();
     refreshSongMeta();
-    stopAnimation();
-    clearActiveHighlights();
-    sectionTag.textContent = "完成 ✓";
-    updatePlayBtn();
+    if (!isLoopWrap) {
+      stopAnimation();
+      clearActiveHighlights();
+      sectionTag.textContent = "完成 ✓";
+      updatePlayBtn();
+    }
   },
   onRowChange: (rowIdx) => {
     renderRow(rowIdx, { scrollChant: true });
+  },
+  onListenPreviewEnd: () => {
+    stopAnimation();
+    clearActiveHighlights();
+    syncBpmDisplay();
+    syncLoopButtons();
+    renderRow(0, { scrollChant: true });
+    updatePlayBtn();
+    showToast("原速试听结束，已恢复慢速跟练");
   },
 });
 
@@ -178,9 +192,21 @@ function refreshSongMeta() {
   deleteSongBtn.style.display = song.isPrivate ? "block" : "none";
 }
 
+function syncBpmDisplay() {
+  bpmSlider.value = String(Math.min(100, Math.max(36, engine.bpm)));
+  bpmVal.textContent = `${engine.bpm} 拍`;
+}
+
+function syncLoopButtons() {
+  loopRowBtn.classList.toggle("active", engine.loopRow);
+  loopSongBtn.classList.toggle("active", engine.loopSong);
+}
+
 function updatePlayBtn() {
   playBtn.textContent = engine.getPlayButtonLabel();
-  playBtn.classList.toggle("playing", engine.isPlaying);
+  playBtn.classList.toggle("playing", engine.isPlaying && !engine.isListenPreview);
+  listenBtn.classList.toggle("active", engine.isListenPreview);
+  listenBtn.textContent = engine.isListenPreview ? "⏹ 停试听" : "🎧 原速听";
 }
 
 // --- Beat Lights & Ruler (Dynamic for 3/4 and 4/4) ---
@@ -345,6 +371,7 @@ function renderRow(rowIdx, { scrollChant = false } = {}) {
   lyricsTrack.classList.toggle("hidden", !stats.hasLyrics);
 
   const showJp = jianpuToggle.checked;
+  const showFinger = fingerToggle.checked;
 
   row.notes.forEach((n, idx) => {
     const k = KEY_MAP[n.note];
@@ -363,7 +390,9 @@ function renderRow(rowIdx, { scrollChant = false } = {}) {
     block.style.borderColor = k ? k.bd : "transparent";
 
     const solFontSize = showJp ? (isCompact ? "15px" : "19px") : (isCompact ? "17px" : "24px");
+    const fingerHtml = showFinger && n.finger ? `<span class="note-finger" title="建议用第 ${n.finger} 指">${n.finger}</span>` : "";
     block.innerHTML = `
+      ${fingerHtml}
       ${showJp ? `<div class="note-jianpu">${k ? k.jianpu : ""}</div>` : ""}
       <div class="note-solfege" style="font-size:${solFontSize}">${k ? formatSolfegeHtml(k) : n.note}</div>
     `;
@@ -396,8 +425,8 @@ function loadSongById(songId) {
   if (!song) return;
 
   engine.loadSong(song);
-  bpmSlider.value = String(engine.bpm);
-  bpmVal.textContent = `${engine.bpm} 拍`;
+  syncBpmDisplay();
+  syncLoopButtons();
   songTitle.textContent = song.title;
   songSelect.value = song.id;
 
@@ -441,7 +470,9 @@ function startAnimation() {
       playhead.style.display = "none";
     } else if (snap.phase === "playing") {
       const row = engine.currentSong.rows[snap.rowIdx];
-      sectionTag.textContent = row.section;
+      sectionTag.textContent = engine.isListenPreview
+        ? `原速试听 · ${row.section}`
+        : row.section;
       dots.forEach((d, i) => d.classList.toggle("on", i === snap.beatInBar));
 
       const trackRect = notesTrack.getBoundingClientRect();
@@ -479,6 +510,8 @@ function handleTogglePlay() {
     engine.pause();
     stopAnimation();
     clearActiveHighlights();
+    syncBpmDisplay();
+    syncLoopButtons();
     updatePlayBtn();
     return;
   }
@@ -489,6 +522,26 @@ function handleTogglePlay() {
   if (wasFinished) {
     renderRow(0, { scrollChant: true });
   }
+  updatePlayBtn();
+  startAnimation();
+}
+
+function handleToggleListenPreview() {
+  if (engine.isListenPreview) {
+    engine.stop();
+    stopAnimation();
+    clearActiveHighlights();
+    syncBpmDisplay();
+    syncLoopButtons();
+    updatePlayBtn();
+    return;
+  }
+
+  audio.ensureAudio();
+  engine.startListenPreview();
+  syncBpmDisplay();
+  syncLoopButtons();
+  renderRow(0, { scrollChant: true });
   updatePlayBtn();
   startAnimation();
 }
@@ -587,8 +640,15 @@ bpmSlider.oninput = () => {
 
 loopRowBtn.onclick = () => {
   engine.setLoopRow(!engine.loopRow);
-  loopRowBtn.classList.toggle("active", engine.loopRow);
+  syncLoopButtons();
 };
+
+loopSongBtn.onclick = () => {
+  engine.setLoopSong(!engine.loopSong);
+  syncLoopButtons();
+};
+
+listenBtn.onclick = handleToggleListenPreview;
 
 playBtn.onclick = handleTogglePlay;
 
@@ -604,6 +664,7 @@ countInToggle.onchange = () => engine.setOptions({ countIn: countInToggle.checke
 metroToggle.onchange = () => engine.setOptions({ metronome: metroToggle.checked });
 pianoToggle.onchange = () => engine.setOptions({ piano: pianoToggle.checked });
 jianpuToggle.onchange = () => renderRow(engine.currentRowIdx);
+fingerToggle.onchange = () => renderRow(engine.currentRowIdx);
 kbdToggle.onchange = () => {
   kbdCard.style.display = kbdToggle.checked ? "block" : "none";
 };

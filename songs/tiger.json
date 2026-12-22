@@ -16,53 +16,53 @@
     {
       "section": "第 1 句",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "C4", "lyric": "两" },
-        { "beat": 1, "dur": 1, "note": "D4", "lyric": "只" },
-        { "beat": 2, "dur": 1, "note": "E4", "lyric": "老" },
-        { "beat": 3, "dur": 1, "note": "C4", "lyric": "虎" },
-        { "beat": 4, "dur": 1, "note": "C4", "lyric": "两" },
-        { "beat": 5, "dur": 1, "note": "D4", "lyric": "只" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "老" },
-        { "beat": 7, "dur": 1, "note": "C4", "lyric": "虎" }
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "两", "finger": 1 },
+        { "beat": 1, "dur": 1, "note": "D4", "lyric": "只", "finger": 2 },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "老", "finger": 3 },
+        { "beat": 3, "dur": 1, "note": "C4", "lyric": "虎", "finger": 1 },
+        { "beat": 4, "dur": 1, "note": "C4", "lyric": "两", "finger": 1 },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "只", "finger": 2 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "老", "finger": 3 },
+        { "beat": 7, "dur": 1, "note": "C4", "lyric": "虎", "finger": 1 }
       ]
     },
     {
       "section": "第 2 句",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "跑" },
-        { "beat": 1, "dur": 1, "note": "F4", "lyric": "得" },
-        { "beat": 2, "dur": 2, "note": "G4", "lyric": "快" },
-        { "beat": 4, "dur": 1, "note": "E4", "lyric": "跑" },
-        { "beat": 5, "dur": 1, "note": "F4", "lyric": "得" },
-        { "beat": 6, "dur": 2, "note": "G4", "lyric": "快" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "跑", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "F4", "lyric": "得", "finger": 4 },
+        { "beat": 2, "dur": 2, "note": "G4", "lyric": "快", "finger": 5 },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "跑", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "F4", "lyric": "得", "finger": 4 },
+        { "beat": 6, "dur": 2, "note": "G4", "lyric": "快", "finger": 5 }
       ]
     },
     {
       "section": "第 3 句",
       "notes": [
-        { "beat": 0, "dur": 0.5, "note": "G4", "lyric": "一" },
-        { "beat": 0.5, "dur": 0.5, "note": "A4", "lyric": "只" },
-        { "beat": 1, "dur": 0.5, "note": "G4", "lyric": "没" },
-        { "beat": 1.5, "dur": 0.5, "note": "F4", "lyric": "有" },
-        { "beat": 2, "dur": 1, "note": "E4", "lyric": "耳" },
-        { "beat": 3, "dur": 1, "note": "C4", "lyric": "朵" },
-        { "beat": 4, "dur": 0.5, "note": "G4", "lyric": "一" },
-        { "beat": 4.5, "dur": 0.5, "note": "A4", "lyric": "只" },
-        { "beat": 5, "dur": 0.5, "note": "G4", "lyric": "没" },
-        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "有" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "尾" },
-        { "beat": 7, "dur": 1, "note": "C4", "lyric": "巴" }
+        { "beat": 0, "dur": 0.5, "note": "G4", "lyric": "一", "finger": 4 },
+        { "beat": 0.5, "dur": 0.5, "note": "A4", "lyric": "只", "finger": 5 },
+        { "beat": 1, "dur": 0.5, "note": "G4", "lyric": "没", "finger": 4 },
+        { "beat": 1.5, "dur": 0.5, "note": "F4", "lyric": "有", "finger": 3 },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "耳", "finger": 2 },
+        { "beat": 3, "dur": 1, "note": "C4", "lyric": "朵", "finger": 1 },
+        { "beat": 4, "dur": 0.5, "note": "G4", "lyric": "一", "finger": 4 },
+        { "beat": 4.5, "dur": 0.5, "note": "A4", "lyric": "只", "finger": 5 },
+        { "beat": 5, "dur": 0.5, "note": "G4", "lyric": "没", "finger": 4 },
+        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "有", "finger": 3 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "尾", "finger": 2 },
+        { "beat": 7, "dur": 1, "note": "C4", "lyric": "巴", "finger": 1 }
       ]
     },
     {
       "section": "尾声",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "D4", "lyric": "真" },
-        { "beat": 1, "dur": 1, "note": "G3", "lyric": "奇" },
-        { "beat": 2, "dur": 2, "note": "C4", "lyric": "怪" },
-        { "beat": 4, "dur": 1, "note": "D4", "lyric": "真" },
-        { "beat": 5, "dur": 1, "note": "G3", "lyric": "奇" },
-        { "beat": 6, "dur": 2, "note": "C4", "lyric": "怪" }
+        { "beat": 0, "dur": 1, "note": "D4", "lyric": "真", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "G3", "lyric": "奇", "finger": 1 },
+        { "beat": 2, "dur": 2, "note": "C4", "lyric": "怪", "finger": 2 },
+        { "beat": 4, "dur": 1, "note": "D4", "lyric": "真", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "G3", "lyric": "奇", "finger": 1 },
+        { "beat": 6, "dur": 2, "note": "C4", "lyric": "怪", "finger": 2 }
       ]
     }
   ]

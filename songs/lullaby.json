@@ -6,7 +6,7 @@
   "level": "★☆☆ 入门",
   "status": "verified",
   "license": "public-domain",
-  "source": "勃拉姆斯《Wiegenlied》Op. 49 No. 4 C大调3/4拍标准旋律（纯器乐版）",
+  "source": "勃拉姆斯《Wiegenlied》Op. 49 No. 4 C大调3/4拍标准旋律配经典中文摇篮曲歌词",
   "timeSignature": "3/4",
   "beatsPerBar": 3,
   "barsPerRow": 2,
@@ -17,105 +17,105 @@
       "section": "第 1 句",
       "group": "前半段",
       "notes": [
-        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "G4", "lyric": "" },
-        { "beat": 5, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "E4", "lyric": "" }
+        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "快", "finger": 2 },
+        { "beat": 2.5, "dur": 0.5, "note": "E4", "lyric": "睡", "finger": 2 },
+        { "beat": 3, "dur": 2, "note": "G4", "lyric": "吧", "finger": 4 },
+        { "beat": 5, "dur": 0.5, "note": "E4", "lyric": "小", "finger": 2 },
+        { "beat": 5.5, "dur": 0.5, "note": "E4", "lyric": "宝", "finger": 2 }
       ]
     },
     {
       "section": "第 2 句",
       "group": "前半段",
       "notes": [
-        { "beat": 0, "dur": 2, "note": "G4", "lyric": "" },
-        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "G4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "C5", "lyric": "" },
-        { "beat": 4, "dur": 1.5, "note": "B4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "A4", "lyric": "" }
+        { "beat": 0, "dur": 2, "note": "G4", "lyric": "贝", "finger": 4 },
+        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "窗", "finger": 1 },
+        { "beat": 2.5, "dur": 0.5, "note": "G4", "lyric": "外", "finger": 2 },
+        { "beat": 3, "dur": 1, "note": "C5", "lyric": "月", "finger": 5 },
+        { "beat": 4, "dur": 1.5, "note": "B4", "lyric": "儿", "finger": 4 },
+        { "beat": 5.5, "dur": 0.5, "note": "A4", "lyric": "明", "finger": 3 }
       ]
     },
     {
       "section": "第 3 句",
       "group": "前半段",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "A4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 2, "dur": 0.5, "note": "D4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 5, "dur": 0.5, "note": "D4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "E4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "A4", "lyric": "又", "finger": 4 },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "亮", "finger": 3 },
+        { "beat": 2, "dur": 0.5, "note": "D4", "lyric": "微", "finger": 1 },
+        { "beat": 2.5, "dur": 0.5, "note": "E4", "lyric": "风", "finger": 2 },
+        { "beat": 3, "dur": 1, "note": "F4", "lyric": "轻", "finger": 3 },
+        { "beat": 4, "dur": 1, "note": "D4", "lyric": "轻", "finger": 1 },
+        { "beat": 5, "dur": 0.5, "note": "D4", "lyric": "吹", "finger": 1 },
+        { "beat": 5.5, "dur": 0.5, "note": "E4", "lyric": "过", "finger": 2 }
       ]
     },
     {
       "section": "第 4 句",
       "group": "前半段",
       "notes": [
-        { "beat": 0, "dur": 2, "note": "F4", "lyric": "" },
-        { "beat": 2, "dur": 0.5, "note": "D4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "F4", "lyric": "" },
-        { "beat": 3, "dur": 0.5, "note": "B4", "lyric": "" },
-        { "beat": 3.5, "dur": 0.5, "note": "A4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "B4", "lyric": "" }
+        { "beat": 0, "dur": 2, "note": "F4", "lyric": "来", "finger": 3 },
+        { "beat": 2, "dur": 0.5, "note": "D4", "lyric": "花", "finger": 1 },
+        { "beat": 2.5, "dur": 0.5, "note": "F4", "lyric": "儿", "finger": 2 },
+        { "beat": 3, "dur": 0.5, "note": "B4", "lyric": "也", "finger": 5 },
+        { "beat": 3.5, "dur": 0.5, "note": "A4", "lyric": "", "finger": 4 },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "进", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "B4", "lyric": "梦", "finger": 4 }
       ]
     },
     {
       "section": "第 5 句",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 2, "note": "C5", "lyric": "" },
-        { "beat": 2, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
-        { "beat": 5, "dur": 0.5, "note": "A4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "" }
+        { "beat": 0, "dur": 2, "note": "C5", "lyric": "乡", "finger": 5 },
+        { "beat": 2, "dur": 0.5, "note": "C4", "lyric": "快", "finger": 1 },
+        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "睡", "finger": 1 },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "吧", "finger": 5 },
+        { "beat": 5, "dur": 0.5, "note": "A4", "lyric": "小", "finger": 4 },
+        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "宝", "finger": 2 }
       ]
     },
     {
       "section": "第 6 句",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 2, "note": "G4", "lyric": "" },
-        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "A4", "lyric": "" }
+        { "beat": 0, "dur": 2, "note": "G4", "lyric": "贝", "finger": 3 },
+        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "祝", "finger": 2 },
+        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "你", "finger": 1 },
+        { "beat": 3, "dur": 1, "note": "F4", "lyric": "做", "finger": 3 },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "个", "finger": 4 },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "好", "finger": 5 }
       ]
     },
     {
       "section": "第 7 句",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 2, "note": "G4", "lyric": "" },
-        { "beat": 2, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
-        { "beat": 5, "dur": 0.5, "note": "A4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "" }
+        { "beat": 0, "dur": 2, "note": "G4", "lyric": "梦", "finger": 4 },
+        { "beat": 2, "dur": 0.5, "note": "C4", "lyric": "快", "finger": 1 },
+        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "睡", "finger": 1 },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "吧", "finger": 5 },
+        { "beat": 5, "dur": 0.5, "note": "A4", "lyric": "小", "finger": 4 },
+        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "宝", "finger": 2 }
       ]
     },
     {
       "section": "第 8 句",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 2, "note": "G4", "lyric": "" },
-        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "D4", "lyric": "" }
+        { "beat": 0, "dur": 2, "note": "G4", "lyric": "贝", "finger": 3 },
+        { "beat": 2, "dur": 0.5, "note": "E4", "lyric": "明", "finger": 2 },
+        { "beat": 2.5, "dur": 0.5, "note": "C4", "lyric": "天", "finger": 1 },
+        { "beat": 3, "dur": 1, "note": "F4", "lyric": "早", "finger": 4 },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "上", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "再", "finger": 2 }
       ]
     },
     {
       "section": "尾声",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 3, "note": "C4", "lyric": "" }
+        { "beat": 0, "dur": 3, "note": "C4", "lyric": "见", "finger": 1 }
       ]
     }
   ]

@@ -485,6 +485,36 @@ body {
   line-height: 1;
 }
 
+.note-finger {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.86);
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.1);
+  pointer-events: none;
+}
+.note-block.compact .note-finger {
+  width: 15px;
+  height: 15px;
+  font-size: 10px;
+  top: 3px;
+  right: 3px;
+}
+.note-block.is-black .note-finger {
+  background: rgba(250, 247, 240, 0.2);
+  color: var(--black-key-ink);
+  box-shadow: none;
+}
+
 .note-solfege {
   font-size: 24px;
   font-weight: 800;

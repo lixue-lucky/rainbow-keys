@@ -388,3 +388,113 @@ test("R6: storage persistence, private song validation gate, and backup export/r
   store.deletePrivateSong("my_private_tune");
   assert.equal(store.getPrivateSongs().length, 0);
 });
+
+test("R7: whole-song loop wraps seamlessly to row 0 and increments completion count once per pass", () => {
+  const clock = makeFakeClock(0);
+  const audio = makeFakeAudio();
+  let finishCount = 0;
+
+  const engine = new PlayerEngine({
+    getAudioTime: clock.now,
+    audio,
+    onSongFinish: () => { finishCount += 1; },
+  });
+
+  engine.setOptions({ countIn: false, metronome: false, piano: true });
+  engine.loadSong(SONG_4_4); // 2 rows * 8 beats = 16 beats/pass at 60 BPM
+
+  // Mutual exclusivity between row loop and song loop
+  engine.setLoopMode("row");
+  assert.equal(engine.loopRow, true);
+  assert.equal(engine.loopSong, false);
+  engine.setLoopMode("song");
+  assert.equal(engine.loopRow, false);
+  assert.equal(engine.loopSong, true);
+
+  engine.start();
+
+  // Pass 1, row 1
+  clock.set(0.08 + 9.0);
+  let snap = engine.step();
+  assert.equal(snap.rowIdx, 1);
+  assert.equal(finishCount, 0);
+
+  // Pass 2 starts at beat 16 -> wraps to row 0, increments finishCount once
+  clock.set(0.08 + 16.1);
+  snap = engine.step();
+  assert.equal(snap.phase, "playing");
+  assert.equal(snap.rowIdx, 0);
+  assert.ok(snap.beatInRow < 0.2);
+  assert.equal(engine.isPlaying, true);
+  assert.equal(engine.isFinished, false);
+  assert.equal(finishCount, 1);
+
+  // Stepping again inside pass 2 must NOT double-increment
+  clock.set(0.08 + 20.0);
+  engine.step();
+  assert.equal(finishCount, 1);
+
+  // Pass 3 starts at beat 32 -> wraps to row 0 again, finishCount === 2
+  clock.set(0.08 + 32.1);
+  snap = engine.step();
+  assert.equal(snap.phase, "playing");
+  assert.equal(snap.rowIdx, 0);
+  assert.equal(finishCount, 2);
+});
+
+test("R8: listen preview plays at listenBpm without count-in/metronome and restores practice state", () => {
+  const clock = makeFakeClock(0);
+  const audio = makeFakeAudio();
+  let finishCount = 0;
+
+  const songWithListen = { ...SONG_4_4, defaultBpm: 50, listenBpm: 120 }; // 120 BPM = 0.5s/beat, 16 beats = 8s
+  const engine = new PlayerEngine({
+    getAudioTime: clock.now,
+    audio,
+    onSongFinish: () => { finishCount += 1; },
+  });
+
+  engine.loadSong(songWithListen);
+  engine.setBpm(50);
+  engine.setLoopMode("song");
+  engine.setOptions({ countIn: true, metronome: true, piano: false });
+  engine.selectRow(1);
+
+  // Start original-tempo listen preview
+  engine.startListenPreview();
+  assert.equal(engine.isListenPreview, true);
+  assert.equal(engine.isPlaying, true);
+  assert.equal(engine.bpm, 120);
+  assert.equal(engine.currentRowIdx, 0);
+
+  // Immediately playing (no count-in), piano tone fires, zero metronome clicks
+  clock.set(0.08 + 0.05);
+  let snap = engine.step();
+  assert.equal(snap.phase, "playing");
+  assert.equal(snap.rowIdx, 0);
+  assert.equal(audio.tones.length, 1);
+  assert.equal(audio.clicks.length, 0);
+
+  // Finish listen preview (16 beats at 120 BPM = 8.0s)
+  clock.set(0.08 + 8.1);
+  snap = engine.step();
+  assert.equal(snap.phase, "finished");
+  assert.equal(engine.isListenPreview, false);
+  assert.equal(engine.isPlaying, false);
+  assert.equal(finishCount, 0); // Listening must not inflate practice reps
+  // Practice settings restored
+  assert.equal(engine.bpm, 50);
+  assert.equal(engine.loopSong, true);
+  assert.equal(engine.options.piano, false);
+  assert.equal(engine.options.countIn, true);
+
+  // Early pause during listen preview also restores practice settings
+  clock.set(20);
+  engine.startListenPreview();
+  assert.equal(engine.bpm, 120);
+  engine.pause();
+  assert.equal(engine.isListenPreview, false);
+  assert.equal(engine.bpm, 50);
+  assert.equal(engine.loopSong, true);
+});
+

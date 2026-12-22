@@ -1,24 +1,35 @@
 /**
  * Pure, testable playback state machine & audio lookahead scheduler for Rainbow Keys.
- * Implements all 5 state rules in docs/PRD.md §5 and supports 4/4, 2/4, and 3/4 time.
+ * Supports:
+ * - 4/4, 2/4, and 3/4 time signatures
+ * - Single-row loop (loopMode = "row") & whole-song loop (loopMode = "song")
+ * - One-click original-tempo listen preview (F-14) with automatic practice-state restore
  */
 
 const START_OFFSET_SEC = 0.08;
 const LOOKAHEAD_SEC = 0.18;
 
 export class PlayerEngine {
-  constructor({ getAudioTime, audio, onSongFinish = null, onRowChange = null } = {}) {
+  constructor({
+    getAudioTime,
+    audio,
+    onSongFinish = null,
+    onRowChange = null,
+    onListenPreviewEnd = null,
+  } = {}) {
     this.getAudioTime = getAudioTime;
     this.audio = audio;
     this.onSongFinish = onSongFinish;
     this.onRowChange = onRowChange;
+    this.onListenPreviewEnd = onListenPreviewEnd;
 
     this.currentSong = null;
     this.currentRowIdx = 0;
     this.bpm = 56;
-    this.loopRow = false;
+    this.loopMode = "none"; // "none" | "row" | "song"
     this.isPlaying = false;
     this.isFinished = false;
+    this.isListenPreview = false;
 
     this.options = {
       countIn: true,
@@ -26,10 +37,21 @@ export class PlayerEngine {
       piano: true,
     };
 
+    this._savedPracticeState = null;
+    this._lastReportedPass = 0;
+
     this.playStartAudioTime = 0;
     this.totalCountInBeats = 0;
     this.songStartRow = 0;
     this.scheduledEvents = new Set();
+  }
+
+  get loopRow() {
+    return this.loopMode === "row";
+  }
+
+  get loopSong() {
+    return this.loopMode === "song";
   }
 
   getBeatsPerBar() {
@@ -57,7 +79,7 @@ export class PlayerEngine {
   selectRow(rowIdx) {
     if (!this.currentSong) return;
     const clamped = Math.max(0, Math.min(rowIdx, this.currentSong.rows.length - 1));
-    const wasPlaying = this.isPlaying;
+    const wasPlaying = this.isPlaying && !this.isListenPreview;
     this.stop();
     this.currentRowIdx = clamped;
     this.isFinished = false;
@@ -72,13 +94,23 @@ export class PlayerEngine {
     this.isFinished = false;
   }
 
+  setLoopMode(mode) {
+    if (mode === "row" || mode === "song" || mode === "none") {
+      this.loopMode = mode;
+    }
+  }
+
   setLoopRow(enabled) {
-    this.loopRow = Boolean(enabled);
+    this.setLoopMode(enabled ? "row" : this.loopMode === "row" ? "none" : this.loopMode);
+  }
+
+  setLoopSong(enabled) {
+    this.setLoopMode(enabled ? "song" : this.loopMode === "song" ? "none" : this.loopMode);
   }
 
   setBpm(newBpm) {
     const clamped = Math.max(36, Math.min(100, Number(newBpm) || 56));
-    const wasPlaying = this.isPlaying;
+    const wasPlaying = this.isPlaying && !this.isListenPreview;
     this.stop();
     this.bpm = clamped;
     if (wasPlaying) {
@@ -88,16 +120,57 @@ export class PlayerEngine {
 
   start() {
     if (!this.currentSong) return;
+    if (this.isListenPreview) {
+      this._restorePracticeState();
+    }
     if (this.isFinished) {
       this.currentRowIdx = 0;
       this.isFinished = false;
     }
     this.scheduledEvents.clear();
+    this._lastReportedPass = 0;
     this.isPlaying = true;
     this.isFinished = false;
     this.totalCountInBeats = this.options.countIn ? this.getBeatsPerBar() : 0;
     this.songStartRow = this.currentRowIdx;
     this.playStartAudioTime = this.getAudioTime() + START_OFFSET_SEC;
+  }
+
+  startListenPreview() {
+    if (!this.currentSong) return;
+    if (this.isListenPreview) {
+      this.stop();
+      return;
+    }
+    this.stop();
+    this._savedPracticeState = {
+      bpm: this.bpm,
+      loopMode: this.loopMode,
+      options: { ...this.options },
+    };
+    this.isListenPreview = true;
+    this.bpm = this.currentSong.listenBpm || this.currentSong.defaultBpm || 84;
+    this.loopMode = "none";
+    this.options = { countIn: false, metronome: false, piano: true };
+    this.currentRowIdx = 0;
+    this.isFinished = false;
+
+    this.scheduledEvents.clear();
+    this._lastReportedPass = 0;
+    this.isPlaying = true;
+    this.totalCountInBeats = 0;
+    this.songStartRow = 0;
+    this.playStartAudioTime = this.getAudioTime() + START_OFFSET_SEC;
+  }
+
+  _restorePracticeState() {
+    if (this._savedPracticeState) {
+      this.bpm = this._savedPracticeState.bpm;
+      this.loopMode = this._savedPracticeState.loopMode;
+      this.options = { ...this._savedPracticeState.options };
+      this._savedPracticeState = null;
+    }
+    this.isListenPreview = false;
   }
 
   pause() {
@@ -107,6 +180,9 @@ export class PlayerEngine {
   stop() {
     this.isPlaying = false;
     this.scheduledEvents.clear();
+    if (this.isListenPreview) {
+      this._restorePracticeState();
+    }
   }
 
   togglePlay() {
@@ -118,7 +194,7 @@ export class PlayerEngine {
   }
 
   getPlayButtonLabel() {
-    if (this.isPlaying) return "⏸ 暂停";
+    if (this.isPlaying && !this.isListenPreview) return "⏸ 暂停";
     if (this.isFinished) return "▶ 再来一遍";
     if (this.currentRowIdx > 0) return `▶ 从第 ${this.currentRowIdx + 1} 句`;
     return "▶ 开始跟练";
@@ -147,13 +223,15 @@ export class PlayerEngine {
     const elapsedBeats = elapsedSec / secPerBeat;
     const lookaheadBeats = (elapsedSec + LOOKAHEAD_SEC) / secPerBeat;
 
+    const totalSongRows = this.currentSong.rows.length;
+    const isInfiniteLoop = this.loopRow || this.loopSong;
+    const maxAllowedAbsBeat = isInfiniteLoop
+      ? Infinity
+      : this.totalCountInBeats + (totalSongRows - this.songStartRow) * beatsPerRow;
+
     // 1. Schedule metronome clicks within lookahead window
     const minBeat = Math.max(0, Math.floor(elapsedBeats));
     const maxBeat = Math.floor(lookaheadBeats);
-    const totalSongRows = this.currentSong.rows.length;
-    const maxAllowedAbsBeat = this.loopRow
-      ? Infinity
-      : this.totalCountInBeats + (totalSongRows - this.songStartRow) * beatsPerRow;
 
     for (let b = minBeat; b <= maxBeat; b++) {
       if (b >= maxAllowedAbsBeat) break;
@@ -177,8 +255,16 @@ export class PlayerEngine {
       const endRowPass = Math.floor(songLookaheadBeats / beatsPerRow);
 
       for (let rowsPlayed = startRowPass; rowsPlayed <= endRowPass; rowsPlayed++) {
-        const targetRow = this.loopRow ? this.songStartRow : this.songStartRow + rowsPlayed;
-        if (targetRow >= totalSongRows) break;
+        let targetRow;
+        if (this.loopRow) {
+          targetRow = this.songStartRow;
+        } else if (this.loopSong) {
+          targetRow = (this.songStartRow + rowsPlayed) % totalSongRows;
+        } else {
+          targetRow = this.songStartRow + rowsPlayed;
+          if (targetRow >= totalSongRows) break;
+        }
+
         const row = this.currentSong.rows[targetRow];
         const rowBaseBeat = this.totalCountInBeats + rowsPlayed * beatsPerRow;
 
@@ -236,25 +322,46 @@ export class PlayerEngine {
     const songBeat = elapsedBeats - this.totalCountInBeats;
     const rowsPlayed = Math.floor(songBeat / beatsPerRow);
     const beatInRow = songBeat % beatsPerRow;
-    const targetRow = this.loopRow ? this.songStartRow : this.songStartRow + rowsPlayed;
 
-    if (targetRow >= totalSongRows) {
-      this.isFinished = true;
-      this.stop();
-      if (this.onSongFinish) {
-        this.onSongFinish(this.currentSong);
+    let targetRow;
+    if (this.loopRow) {
+      targetRow = this.songStartRow;
+    } else if (this.loopSong) {
+      const linearRow = this.songStartRow + rowsPlayed;
+      const completedPasses = Math.floor(linearRow / totalSongRows);
+      if (completedPasses > this._lastReportedPass) {
+        this._lastReportedPass = completedPasses;
+        if (this.onSongFinish) {
+          this.onSongFinish(this.currentSong, { isLoopWrap: true });
+        }
       }
-      return {
-        phase: "finished",
-        rowIdx: this.currentRowIdx,
-        beatInRow: beatsPerRow,
-        beatInBar: -1,
-        countInBeat: -1,
-        activeNoteIdx: -1,
-        activeNote: null,
-        beatsPerBar,
-        beatsPerRow,
-      };
+      targetRow = linearRow % totalSongRows;
+    } else {
+      targetRow = this.songStartRow + rowsPlayed;
+      if (targetRow >= totalSongRows) {
+        const wasPreview = this.isListenPreview;
+        this.isFinished = !wasPreview;
+        this.stop();
+        if (wasPreview) {
+          this.currentRowIdx = 0;
+          if (this.onListenPreviewEnd) {
+            this.onListenPreviewEnd(this.currentSong);
+          }
+        } else if (this.onSongFinish) {
+          this.onSongFinish(this.currentSong, { isLoopWrap: false });
+        }
+        return {
+          phase: "finished",
+          rowIdx: this.currentRowIdx,
+          beatInRow: beatsPerRow,
+          beatInBar: -1,
+          countInBeat: -1,
+          activeNoteIdx: -1,
+          activeNote: null,
+          beatsPerBar,
+          beatsPerRow,
+        };
+      }
     }
 
     if (targetRow !== this.currentRowIdx) {

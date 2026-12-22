@@ -17,99 +17,99 @@
       "section": "第 1 句",
       "group": "副歌前半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 1, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 2, "dur": 2, "note": "E4", "lyric": "当" },
-        { "beat": 4, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 5, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 6, "dur": 2, "note": "E4", "lyric": "当" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 2, "dur": 2, "note": "E4", "lyric": "当", "finger": 3 },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 6, "dur": 2, "note": "E4", "lyric": "当", "finger": 3 }
       ]
     },
     {
       "section": "第 2 句",
       "group": "副歌前半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "铃" },
-        { "beat": 1, "dur": 1, "note": "G4", "lyric": "儿" },
-        { "beat": 2, "dur": 1.5, "note": "C4", "lyric": "响" },
-        { "beat": 3.5, "dur": 0.5, "note": "D4", "lyric": "叮" },
-        { "beat": 4, "dur": 4, "note": "E4", "lyric": "当" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "铃", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "儿", "finger": 5 },
+        { "beat": 2, "dur": 1.5, "note": "C4", "lyric": "响", "finger": 1 },
+        { "beat": 3.5, "dur": 0.5, "note": "D4", "lyric": "叮", "finger": 2 },
+        { "beat": 4, "dur": 4, "note": "E4", "lyric": "当", "finger": 3 }
       ]
     },
     {
       "section": "第 3 句",
       "group": "副歌前半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "F4", "lyric": "我" },
-        { "beat": 1, "dur": 1, "note": "F4", "lyric": "们" },
-        { "beat": 2, "dur": 1.5, "note": "F4", "lyric": "滑" },
-        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "雪" },
-        { "beat": 4, "dur": 1, "note": "F4", "lyric": "多" },
-        { "beat": 5, "dur": 1, "note": "E4", "lyric": "快" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "乐" },
-        { "beat": 7, "dur": 0.5, "note": "E4", "lyric": "我" },
-        { "beat": 7.5, "dur": 0.5, "note": "E4", "lyric": "们" }
+        { "beat": 0, "dur": 1, "note": "F4", "lyric": "我", "finger": 4 },
+        { "beat": 1, "dur": 1, "note": "F4", "lyric": "们", "finger": 4 },
+        { "beat": 2, "dur": 1.5, "note": "F4", "lyric": "滑", "finger": 4 },
+        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "雪", "finger": 4 },
+        { "beat": 4, "dur": 1, "note": "F4", "lyric": "多", "finger": 4 },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "快", "finger": 3 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "乐", "finger": 3 },
+        { "beat": 7, "dur": 0.5, "note": "E4", "lyric": "我", "finger": 3 },
+        { "beat": 7.5, "dur": 0.5, "note": "E4", "lyric": "们", "finger": 3 }
       ]
     },
     {
       "section": "第 4 句",
       "group": "副歌前半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "坐" },
-        { "beat": 1, "dur": 1, "note": "D4", "lyric": "在" },
-        { "beat": 2, "dur": 1, "note": "D4", "lyric": "雪" },
-        { "beat": 3, "dur": 1, "note": "E4", "lyric": "橇" },
-        { "beat": 4, "dur": 2, "note": "D4", "lyric": "上" },
-        { "beat": 6, "dur": 2, "note": "G4", "lyric": "嘿" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "坐", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "D4", "lyric": "在", "finger": 2 },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "雪", "finger": 2 },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "橇", "finger": 3 },
+        { "beat": 4, "dur": 2, "note": "D4", "lyric": "上", "finger": 2 },
+        { "beat": 6, "dur": 2, "note": "G4", "lyric": "嘿", "finger": 5 }
       ]
     },
     {
       "section": "第 5 句",
       "group": "副歌后半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 1, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 2, "dur": 2, "note": "E4", "lyric": "当" },
-        { "beat": 4, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 5, "dur": 1, "note": "E4", "lyric": "叮" },
-        { "beat": 6, "dur": 2, "note": "E4", "lyric": "当" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 2, "dur": 2, "note": "E4", "lyric": "当", "finger": 3 },
+        { "beat": 4, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "叮", "finger": 3 },
+        { "beat": 6, "dur": 2, "note": "E4", "lyric": "当", "finger": 3 }
       ]
     },
     {
       "section": "第 6 句",
       "group": "副歌后半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "铃" },
-        { "beat": 1, "dur": 1, "note": "G4", "lyric": "儿" },
-        { "beat": 2, "dur": 1.5, "note": "C4", "lyric": "响" },
-        { "beat": 3.5, "dur": 0.5, "note": "D4", "lyric": "叮" },
-        { "beat": 4, "dur": 4, "note": "E4", "lyric": "当" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "铃", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "儿", "finger": 5 },
+        { "beat": 2, "dur": 1.5, "note": "C4", "lyric": "响", "finger": 1 },
+        { "beat": 3.5, "dur": 0.5, "note": "D4", "lyric": "叮", "finger": 2 },
+        { "beat": 4, "dur": 4, "note": "E4", "lyric": "当", "finger": 3 }
       ]
     },
     {
       "section": "第 7 句",
       "group": "副歌后半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "F4", "lyric": "我" },
-        { "beat": 1, "dur": 1, "note": "F4", "lyric": "们" },
-        { "beat": 2, "dur": 1.5, "note": "F4", "lyric": "滑" },
-        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "雪" },
-        { "beat": 4, "dur": 1, "note": "F4", "lyric": "多" },
-        { "beat": 5, "dur": 1, "note": "E4", "lyric": "快" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "乐" },
-        { "beat": 7, "dur": 0.5, "note": "E4", "lyric": "我" },
-        { "beat": 7.5, "dur": 0.5, "note": "E4", "lyric": "们" }
+        { "beat": 0, "dur": 1, "note": "F4", "lyric": "我", "finger": 4 },
+        { "beat": 1, "dur": 1, "note": "F4", "lyric": "们", "finger": 4 },
+        { "beat": 2, "dur": 1.5, "note": "F4", "lyric": "滑", "finger": 4 },
+        { "beat": 3.5, "dur": 0.5, "note": "F4", "lyric": "雪", "finger": 4 },
+        { "beat": 4, "dur": 1, "note": "F4", "lyric": "多", "finger": 4 },
+        { "beat": 5, "dur": 1, "note": "E4", "lyric": "快", "finger": 3 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "乐", "finger": 3 },
+        { "beat": 7, "dur": 0.5, "note": "E4", "lyric": "我", "finger": 3 },
+        { "beat": 7.5, "dur": 0.5, "note": "E4", "lyric": "们", "finger": 3 }
       ]
     },
     {
       "section": "尾声",
       "group": "副歌后半",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "G4", "lyric": "坐" },
-        { "beat": 1, "dur": 1, "note": "G4", "lyric": "在" },
-        { "beat": 2, "dur": 1, "note": "F4", "lyric": "雪" },
-        { "beat": 3, "dur": 1, "note": "D4", "lyric": "橇" },
-        { "beat": 4, "dur": 4, "note": "C4", "lyric": "上" }
+        { "beat": 0, "dur": 1, "note": "G4", "lyric": "坐", "finger": 5 },
+        { "beat": 1, "dur": 1, "note": "G4", "lyric": "在", "finger": 5 },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "雪", "finger": 4 },
+        { "beat": 3, "dur": 1, "note": "D4", "lyric": "橇", "finger": 2 },
+        { "beat": 4, "dur": 4, "note": "C4", "lyric": "上", "finger": 1 }
       ]
     }
   ]

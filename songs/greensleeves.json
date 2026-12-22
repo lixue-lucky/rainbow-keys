@@ -17,85 +17,85 @@
       "section": "第 1 句",
       "group": "前半段",
       "notes": [
-        { "beat": 2, "dur": 1, "note": "A4", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "D5", "lyric": "" }
+        { "beat": 2, "dur": 1, "note": "A4", "lyric": "", "finger": 1 },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "", "finger": 2 },
+        { "beat": 5, "dur": 1, "note": "D5", "lyric": "", "finger": 3 }
       ]
     },
     {
       "section": "第 2 句",
       "group": "前半段",
       "notes": [
-        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "" },
-        { "beat": 1.5, "dur": 0.5, "note": "F5", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "E5", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "D5", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "B4", "lyric": "" }
+        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "", "finger": 4 },
+        { "beat": 1.5, "dur": 0.5, "note": "F5", "lyric": "", "finger": 5 },
+        { "beat": 2, "dur": 1, "note": "E5", "lyric": "", "finger": 4 },
+        { "beat": 3, "dur": 2, "note": "D5", "lyric": "", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "B4", "lyric": "", "finger": 2 }
       ]
     },
     {
       "section": "第 3 句",
       "group": "前半段",
       "notes": [
-        { "beat": 0, "dur": 1.5, "note": "G4", "lyric": "" },
-        { "beat": 1.5, "dur": 0.5, "note": "A4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "B4", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "A4", "lyric": "" }
+        { "beat": 0, "dur": 1.5, "note": "G4", "lyric": "", "finger": 1 },
+        { "beat": 1.5, "dur": 0.5, "note": "A4", "lyric": "", "finger": 2 },
+        { "beat": 2, "dur": 1, "note": "B4", "lyric": "", "finger": 3 },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "", "finger": 4 },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "", "finger": 2 }
       ]
     },
     {
       "section": "第 4 句",
       "group": "前半段",
       "notes": [
-        { "beat": 0, "dur": 1.5, "note": "A4", "lyric": "" },
-        { "beat": 1.5, "dur": 0.5, "note": "G#4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "A4", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "B4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "G#4", "lyric": "" }
+        { "beat": 0, "dur": 1.5, "note": "A4", "lyric": "", "finger": 2 },
+        { "beat": 1.5, "dur": 0.5, "note": "G#4", "lyric": "", "finger": 1 },
+        { "beat": 2, "dur": 1, "note": "A4", "lyric": "", "finger": 2 },
+        { "beat": 3, "dur": 2, "note": "B4", "lyric": "", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "G#4", "lyric": "", "finger": 2 }
       ]
     },
     {
       "section": "第 5 句",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 2, "note": "E4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "A4", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "C5", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "D5", "lyric": "" }
+        { "beat": 0, "dur": 2, "note": "E4", "lyric": "", "finger": 1 },
+        { "beat": 2, "dur": 1, "note": "A4", "lyric": "", "finger": 1 },
+        { "beat": 3, "dur": 2, "note": "C5", "lyric": "", "finger": 2 },
+        { "beat": 5, "dur": 1, "note": "D5", "lyric": "", "finger": 3 }
       ]
     },
     {
       "section": "第 6 句",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "" },
-        { "beat": 1.5, "dur": 0.5, "note": "F5", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "E5", "lyric": "" },
-        { "beat": 3, "dur": 2, "note": "D5", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "B4", "lyric": "" }
+        { "beat": 0, "dur": 1.5, "note": "E5", "lyric": "", "finger": 4 },
+        { "beat": 1.5, "dur": 0.5, "note": "F5", "lyric": "", "finger": 5 },
+        { "beat": 2, "dur": 1, "note": "E5", "lyric": "", "finger": 4 },
+        { "beat": 3, "dur": 2, "note": "D5", "lyric": "", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "B4", "lyric": "", "finger": 2 }
       ]
     },
     {
       "section": "第 7 句",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 1.5, "note": "G4", "lyric": "" },
-        { "beat": 1.5, "dur": 0.5, "note": "A4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "B4", "lyric": "" },
-        { "beat": 3, "dur": 1.5, "note": "C5", "lyric": "" },
-        { "beat": 4.5, "dur": 0.5, "note": "B4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "A4", "lyric": "" }
+        { "beat": 0, "dur": 1.5, "note": "G4", "lyric": "", "finger": 1 },
+        { "beat": 1.5, "dur": 0.5, "note": "A4", "lyric": "", "finger": 2 },
+        { "beat": 2, "dur": 1, "note": "B4", "lyric": "", "finger": 3 },
+        { "beat": 3, "dur": 1.5, "note": "C5", "lyric": "", "finger": 4 },
+        { "beat": 4.5, "dur": 0.5, "note": "B4", "lyric": "", "finger": 3 },
+        { "beat": 5, "dur": 1, "note": "A4", "lyric": "", "finger": 2 }
       ]
     },
     {
       "section": "尾声",
       "group": "后半段",
       "notes": [
-        { "beat": 0, "dur": 1.5, "note": "G#4", "lyric": "" },
-        { "beat": 1.5, "dur": 0.5, "note": "F#4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "G#4", "lyric": "" },
-        { "beat": 3, "dur": 3, "note": "A4", "lyric": "" }
+        { "beat": 0, "dur": 1.5, "note": "G#4", "lyric": "", "finger": 3 },
+        { "beat": 1.5, "dur": 0.5, "note": "F#4", "lyric": "", "finger": 2 },
+        { "beat": 2, "dur": 1, "note": "G#4", "lyric": "", "finger": 3 },
+        { "beat": 3, "dur": 3, "note": "A4", "lyric": "", "finger": 4 }
       ]
     }
   ]

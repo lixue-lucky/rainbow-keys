@@ -6,7 +6,7 @@
   "level": "★☆☆ 入门",
   "status": "verified",
   "license": "public-domain",
-  "source": "贝多芬第九交响曲第四乐章《Ode to Joy》Op. 125 C大调标准旋律（纯器乐版）",
+  "source": "贝多芬第九交响曲第四乐章《Ode to Joy》Op. 125 C大调标准旋律配经典中文教科书歌词",
   "timeSignature": "4/4",
   "beatsPerBar": 4,
   "barsPerRow": 2,
@@ -17,110 +17,110 @@
       "section": "第 1 句",
       "group": "主题 A",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 7, "dur": 1, "note": "D4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "欢", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "乐", "finger": 3 },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "女", "finger": 4 },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "神", "finger": 5 },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "圣", "finger": 5 },
+        { "beat": 5, "dur": 1, "note": "F4", "lyric": "洁", "finger": 4 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "美", "finger": 3 },
+        { "beat": 7, "dur": 1, "note": "D4", "lyric": "丽", "finger": 2 }
       ]
     },
     {
       "section": "第 2 句",
       "group": "主题 A",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 4, "dur": 1.5, "note": "E4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "D4", "lyric": "" },
-        { "beat": 6, "dur": 2, "note": "D4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "灿", "finger": 1 },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "烂", "finger": 1 },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "光", "finger": 2 },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "芒", "finger": 3 },
+        { "beat": 4, "dur": 1.5, "note": "E4", "lyric": "照", "finger": 3 },
+        { "beat": 5.5, "dur": 0.5, "note": "D4", "lyric": "大", "finger": 2 },
+        { "beat": 6, "dur": 2, "note": "D4", "lyric": "地", "finger": 2 }
       ]
     },
     {
       "section": "第 3 句",
       "group": "主题 A'",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 7, "dur": 1, "note": "D4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "我", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "们", "finger": 3 },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "心", "finger": 4 },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "中", "finger": 5 },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "充", "finger": 5 },
+        { "beat": 5, "dur": 1, "note": "F4", "lyric": "满", "finger": 4 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "热", "finger": 3 },
+        { "beat": 7, "dur": 1, "note": "D4", "lyric": "情", "finger": 2 }
       ]
     },
     {
       "section": "第 4 句",
       "group": "主题 A'",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 4, "dur": 1.5, "note": "D4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 6, "dur": 2, "note": "C4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "来", "finger": 1 },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "到", "finger": 1 },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "你", "finger": 2 },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "的", "finger": 3 },
+        { "beat": 4, "dur": 1.5, "note": "D4", "lyric": "圣", "finger": 2 },
+        { "beat": 5.5, "dur": 0.5, "note": "C4", "lyric": "殿", "finger": 1 },
+        { "beat": 6, "dur": 2, "note": "C4", "lyric": "里", "finger": 1 }
       ]
     },
     {
       "section": "第 5 句",
       "group": "中段 B",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 5, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 7, "dur": 1, "note": "C4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "D4", "lyric": "你", "finger": 2 },
+        { "beat": 1, "dur": 1, "note": "D4", "lyric": "的", "finger": 2 },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "力", "finger": 3 },
+        { "beat": 3, "dur": 1, "note": "C4", "lyric": "量", "finger": 1 },
+        { "beat": 4, "dur": 1, "note": "D4", "lyric": "能", "finger": 2 },
+        { "beat": 5, "dur": 0.5, "note": "E4", "lyric": "使", "finger": 3 },
+        { "beat": 5.5, "dur": 0.5, "note": "F4", "lyric": "", "finger": 4 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "人", "finger": 3 },
+        { "beat": 7, "dur": 1, "note": "C4", "lyric": "们", "finger": 1 }
       ]
     },
     {
       "section": "第 6 句",
       "group": "中段 B",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 1, "dur": 0.5, "note": "E4", "lyric": "" },
-        { "beat": 1.5, "dur": 0.5, "note": "F4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 6, "dur": 2, "note": "G3", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "D4", "lyric": "消", "finger": 2 },
+        { "beat": 1, "dur": 0.5, "note": "E4", "lyric": "除", "finger": 3 },
+        { "beat": 1.5, "dur": 0.5, "note": "F4", "lyric": "", "finger": 4 },
+        { "beat": 2, "dur": 1, "note": "E4", "lyric": "一", "finger": 3 },
+        { "beat": 3, "dur": 1, "note": "D4", "lyric": "切", "finger": 2 },
+        { "beat": 4, "dur": 1, "note": "C4", "lyric": "分", "finger": 1 },
+        { "beat": 5, "dur": 1, "note": "D4", "lyric": "歧", "finger": 2 },
+        { "beat": 6, "dur": 2, "note": "G3", "lyric": "", "finger": 1 }
       ]
     },
     {
       "section": "第 7 句",
       "group": "再现 A'",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 4, "dur": 1, "note": "G4", "lyric": "" },
-        { "beat": 5, "dur": 1, "note": "F4", "lyric": "" },
-        { "beat": 6, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 7, "dur": 1, "note": "D4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "E4", "lyric": "在", "finger": 3 },
+        { "beat": 1, "dur": 1, "note": "E4", "lyric": "你", "finger": 3 },
+        { "beat": 2, "dur": 1, "note": "F4", "lyric": "光", "finger": 4 },
+        { "beat": 3, "dur": 1, "note": "G4", "lyric": "辉", "finger": 5 },
+        { "beat": 4, "dur": 1, "note": "G4", "lyric": "照", "finger": 5 },
+        { "beat": 5, "dur": 1, "note": "F4", "lyric": "耀", "finger": 4 },
+        { "beat": 6, "dur": 1, "note": "E4", "lyric": "下", "finger": 3 },
+        { "beat": 7, "dur": 1, "note": "D4", "lyric": "面", "finger": 2 }
       ]
     },
     {
       "section": "尾声",
       "group": "再现 A'",
       "notes": [
-        { "beat": 0, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 1, "dur": 1, "note": "C4", "lyric": "" },
-        { "beat": 2, "dur": 1, "note": "D4", "lyric": "" },
-        { "beat": 3, "dur": 1, "note": "E4", "lyric": "" },
-        { "beat": 4, "dur": 1.5, "note": "D4", "lyric": "" },
-        { "beat": 5.5, "dur": 0.5, "note": "C4", "lyric": "" },
-        { "beat": 6, "dur": 2, "note": "C4", "lyric": "" }
+        { "beat": 0, "dur": 1, "note": "C4", "lyric": "四", "finger": 1 },
+        { "beat": 1, "dur": 1, "note": "C4", "lyric": "海", "finger": 1 },
+        { "beat": 2, "dur": 1, "note": "D4", "lyric": "之", "finger": 2 },
+        { "beat": 3, "dur": 1, "note": "E4", "lyric": "内", "finger": 3 },
+        { "beat": 4, "dur": 1.5, "note": "D4", "lyric": "皆", "finger": 2 },
+        { "beat": 5.5, "dur": 0.5, "note": "C4", "lyric": "兄", "finger": 1 },
+        { "beat": 6, "dur": 2, "note": "C4", "lyric": "弟", "finger": 1 }
       ]
     }
   ]
