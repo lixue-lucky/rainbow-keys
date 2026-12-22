@@ -7,6 +7,8 @@
 
 👉 **在线直接开练**：[https://lixue-lucky.github.io/rainbow-keys/](https://lixue-lucky.github.io/rainbow-keys/)
 
+![Rainbow Keys 界面预览](docs/assets/preview.png)
+
 ---
 
 ## ✨ 为什么做 Rainbow Keys
