@@ -21,16 +21,21 @@
       </div>
 
       <div class="controls">
-        <div class="bpm-pill" title="调节播放速度">
-          <span>速度</span>
-          <input type="range" id="bpmSlider" min="36" max="100" step="2" value="56" />
-          <strong id="bpmVal">56 拍</strong>
+        <div class="controls-group">
+          <div class="bpm-pill" title="调节播放速度">
+            <span>速度</span>
+            <input type="range" id="bpmSlider" min="36" max="100" step="2" value="56" />
+            <strong id="bpmVal">56 拍</strong>
+          </div>
+          <button id="loopRowBtn" class="pill-btn" type="button">↻ 单行循环</button>
+          <button id="loopSongBtn" class="pill-btn" type="button">🔁 整曲循环</button>
         </div>
-        <button id="loopRowBtn" class="pill-btn" type="button">↻ 单行循环</button>
-        <button id="loopSongBtn" class="pill-btn" type="button">🔁 整曲循环</button>
-        <button id="listenBtn" class="pill-btn" type="button" title="按歌曲原速先听一遍，听完自动恢复当前慢速">🎧 原速听</button>
-        <button id="playBtn" class="play-btn" type="button">▶ 开始跟练</button>
-        <button id="optsBtn" class="pill-btn" type="button" aria-label="更多选项">⚙ 选项</button>
+
+        <div class="controls-group">
+          <button id="listenBtn" class="pill-btn" type="button" title="按歌曲原速先听一遍，听完自动恢复当前慢速">🎧 原速听</button>
+          <button id="playBtn" class="play-btn" type="button">▶ 开始跟练</button>
+          <button id="optsBtn" class="pill-btn" type="button" aria-label="更多选项">⚙ 选项</button>
+        </div>
 
         <div class="popover" id="optsPopover" role="menu">
           <div class="popover-title">练习偏好</div>
