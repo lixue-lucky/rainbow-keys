@@ -238,6 +238,23 @@ function renderMeterChrome(song) {
   }
 }
 
+function joinLyrics(tokens) {
+  let out = "";
+  for (const raw of tokens) {
+    if (!raw) continue;
+    if (!out) {
+      out = raw;
+    } else if (out.endsWith("-")) {
+      out = out.slice(0, -1) + raw;
+    } else if (/[A-Za-z0-9]$/.test(out) && /^[A-Za-z0-9]/.test(raw)) {
+      out += " " + raw;
+    } else {
+      out += raw;
+    }
+  }
+  return out;
+}
+
 // --- Full Chant Map ---
 function renderFullChantMap(activeRowIdx, { scrollChant = false } = {}) {
   const song = engine.currentSong;
@@ -280,17 +297,11 @@ function renderFullChantMap(activeRowIdx, { scrollChant = false } = {}) {
     bodyEl.className = "chant-body";
 
     if (stats.hasLyrics) {
-      const bar1Lyrics = row.notes
-        .filter((n) => n.beat < beatsPerBar)
-        .map((n) => n.lyric)
-        .join("");
-      const bar2Lyrics = row.notes
-        .filter((n) => n.beat >= beatsPerBar)
-        .map((n) => n.lyric)
-        .join("");
+      const bar1Lyrics = joinLyrics(row.notes.filter((n) => n.beat < beatsPerBar).map((n) => n.lyric));
+      const bar2Lyrics = joinLyrics(row.notes.filter((n) => n.beat >= beatsPerBar).map((n) => n.lyric));
       const lyricEl = document.createElement("div");
       lyricEl.className = "chant-lyric-preview";
-      lyricEl.textContent = bar2Lyrics ? `${bar1Lyrics}　${bar2Lyrics}` : bar1Lyrics;
+      lyricEl.textContent = bar1Lyrics && bar2Lyrics ? `${bar1Lyrics}　${bar2Lyrics}` : (bar1Lyrics || bar2Lyrics);
       bodyEl.appendChild(lyricEl);
     }
 
