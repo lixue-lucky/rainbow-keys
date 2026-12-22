@@ -26,7 +26,7 @@ body {
     radial-gradient(900px 500px at 88% 0%, rgba(212, 238, 247, 0.35), transparent 60%),
     var(--canvas);
   color: var(--ink);
-  padding: 24px 28px 34px;
+  padding: 18px 28px 24px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -35,7 +35,7 @@ body {
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 /* Editorial Top Bar: fixed two-row layout so switching songs never jumps */
@@ -593,7 +593,7 @@ body {
 .chant-scroll {
   position: relative;
   overflow-y: auto;
-  max-height: min(440px, 52vh);
+  max-height: clamp(200px, calc(100vh - 465px), 440px);
   padding-right: 4px;
   scroll-behavior: smooth;
 }
@@ -609,6 +609,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  padding-bottom: 44px;
 }
 
 .chant-group-label {
