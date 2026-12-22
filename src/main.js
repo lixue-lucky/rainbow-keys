@@ -345,11 +345,15 @@ function renderFullChantMap(activeRowIdx, { scrollChant = false } = {}) {
 function centerCurrentChantRow(rowIdx) {
   const target = chantList.querySelector(`.chant-row[data-row-idx="${rowIdx}"]`);
   if (!target) return;
-  const container = chantScroll;
-  const targetTop = target.offsetTop;
-  const targetHeight = target.offsetHeight;
-  const desiredScrollTop = targetTop - (container.clientHeight - targetHeight) / 2;
-  container.scrollTo({
+  if (rowIdx === 0) {
+    chantScroll.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+  const containerRect = chantScroll.getBoundingClientRect();
+  const targetRect = target.getBoundingClientRect();
+  const offsetInContainer = targetRect.top - containerRect.top + chantScroll.scrollTop;
+  const desiredScrollTop = offsetInContainer - (chantScroll.clientHeight - targetRect.height) / 2;
+  chantScroll.scrollTo({
     top: Math.max(0, desiredScrollTop),
     behavior: "smooth",
   });
