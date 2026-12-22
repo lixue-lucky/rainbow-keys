@@ -263,6 +263,7 @@ function renderFullChantMap(activeRowIdx, { scrollChant = false } = {}) {
   const beatsPerBar = stats.beatsPerBar;
 
   chantList.innerHTML = "";
+  chantList.classList.toggle("teleprompter-pad", song.rows.length > 3);
   let lastGroup = null;
 
   song.rows.forEach((row, rIdx) => {
@@ -360,10 +361,12 @@ function centerCurrentChantRow(rowIdx) {
     chantScroll.scrollTo({ top: 0, behavior: "smooth" });
     return;
   }
+  // If this row starts a new section group, include its group label right above it
+  const prev = target.previousElementSibling;
+  const anchor = prev && prev.classList.contains("chant-group-label") ? prev : target;
   const containerRect = chantScroll.getBoundingClientRect();
-  const targetRect = target.getBoundingClientRect();
-  const offsetInContainer = targetRect.top - containerRect.top + chantScroll.scrollTop;
-  const desiredScrollTop = offsetInContainer - (chantScroll.clientHeight - targetRect.height) / 2;
+  const anchorRect = anchor.getBoundingClientRect();
+  const desiredScrollTop = anchorRect.top - containerRect.top + chantScroll.scrollTop - 2;
   chantScroll.scrollTo({
     top: Math.max(0, desiredScrollTop),
     behavior: "smooth",
