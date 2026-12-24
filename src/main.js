@@ -7,7 +7,7 @@ import { WHITE_KEYS, BLACK_KEYS, KEY_MAP, formatSolfegeHtml, computeSongStats } 
 import { createWebAudioEngine } from "./audio.js";
 import { createStorage } from "./storage.js";
 import { PlayerEngine } from "./playerEngine.js";
-import { groupRowNotesByBeat, getSustainDotCount } from "./rhythm.js";
+import { groupRowNotesByBeat } from "./rhythm.js";
 
 const audio = createWebAudioEngine();
 const storage = createStorage();
@@ -325,15 +325,15 @@ function renderFullChantMap(activeRowIdx, { scrollChant = false } = {}) {
       const pill = document.createElement("span");
       pill.className =
         "chant-pill" +
-        (n.dur >= 2 ? " long" : "") +
+        (n.dur >= 3 ? " long-xl" : n.dur >= 2 ? " long" : "") +
         (item.isStrong ? " strong-beat" : "") +
         (k?.isBlack ? " is-black" : "");
       pill.dataset.r = String(rIdx);
       pill.dataset.n = String(item.noteIdx);
       pill.style.background = k ? k.bg : "#efeae0";
       pill.style.borderColor = k ? k.bd : "transparent";
-      const dotsHtml = item.sustainDots > 0 ? `<span class="pill-dots">${"·".repeat(item.sustainDots)}</span>` : "";
-      pill.innerHTML = `${k ? formatSolfegeHtml(k) : n.note}${dotsHtml}`;
+      const durHtml = item.longLabel ? `<span class="pill-dur">${item.longLabel}</span>` : "";
+      pill.innerHTML = `${k ? formatSolfegeHtml(k) : n.note}${durHtml}`;
       pill.onclick = (e) => {
         e.stopPropagation();
         audio.playTone(n.note, audio.getCurrentTime(), 0.55);
@@ -445,12 +445,10 @@ function renderRow(rowIdx, { scrollChant = false } = {}) {
 
     const solFontSize = showJp ? (isCompact ? "15px" : "19px") : (isCompact ? "17px" : "24px");
     const fingerHtml = showFinger && n.finger ? `<span class="note-finger" title="建议用第 ${n.finger} 指">${n.finger}</span>` : "";
-    const sustainCount = getSustainDotCount(n.dur);
-    const sustainHtml = sustainCount > 0 ? `<span class="note-sustain-dots">${"·".repeat(sustainCount)}</span>` : "";
     block.innerHTML = `
       ${fingerHtml}
       ${showJp ? `<div class="note-jianpu">${k ? k.jianpu : ""}</div>` : ""}
-      <div class="note-solfege" style="font-size:${solFontSize}">${k ? formatSolfegeHtml(k) : n.note}${sustainHtml}</div>
+      <div class="note-solfege" style="font-size:${solFontSize}">${k ? formatSolfegeHtml(k) : n.note}</div>
     `;
     block.onclick = () => {
       audio.playTone(n.note, audio.getCurrentTime(), 0.55);

@@ -5,9 +5,10 @@
  * sustain dots for long notes (>= 2 beats), and strong beats (beat 1 of each bar).
  */
 
-export function getSustainDotCount(dur) {
-  if (typeof dur !== "number" || dur < 2) return 0;
-  return Math.min(3, Math.floor(dur) - 1);
+export function getLongBeatLabel(dur) {
+  if (typeof dur !== "number" || dur < 2) return "";
+  const beats = Number.isInteger(dur) ? dur : Number(dur.toFixed(1));
+  return `${beats}拍`;
 }
 
 export function isStrongBeat(beat, beatsPerBar = 4) {
@@ -17,7 +18,7 @@ export function isStrongBeat(beat, beatsPerBar = 4) {
 /**
  * Partition a row's notes into visual beat units for the full chant map.
  * Returns an array of groups:
- *   { barIndex, beatLabel, isSubBeatPair, items: [{ note, noteIdx, sustainDots, isStrong }] }
+ *   { barIndex, beatLabel, isSubBeatPair, items: [{ note, noteIdx, longLabel, isStrong }] }
  */
 export function groupRowNotesByBeat(notes, beatsPerBar = 4) {
   const groups = [];
@@ -32,7 +33,7 @@ export function groupRowNotesByBeat(notes, beatsPerBar = 4) {
     const item = {
       note: n,
       noteIdx: i,
-      sustainDots: getSustainDotCount(n.dur),
+      longLabel: getLongBeatLabel(n.dur),
       isStrong: isStrongBeat(n.beat, beatsPerBar),
     };
 

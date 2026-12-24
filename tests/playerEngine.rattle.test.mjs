@@ -21,7 +21,7 @@ import assert from "node:assert/strict";
 import { PlayerEngine } from "../src/playerEngine.js";
 import { createStorage } from "../src/storage.js";
 import { validateSongData } from "../src/validator.js";
-import { groupRowNotesByBeat, getSustainDotCount } from "../src/rhythm.js";
+import { groupRowNotesByBeat, getLongBeatLabel } from "../src/rhythm.js";
 
 function makeFakeClock(initial = 0) {
   let now = initial;
@@ -526,17 +526,17 @@ test("R9: rhythm visual grouping pairs half-beats, labels long notes, and marks 
   assert.equal(groups[1].isSubBeatPair, true);
   assert.equal(groups[1].beatLabel, "2");
 
-  // Beat 3 & 4: single 1-beat notes (not paired, 0 sustain dots)
+  // Beat 3 & 4: single 1-beat notes (not paired, no longLabel)
   assert.equal(groups[2].isSubBeatPair, false);
-  assert.equal(groups[2].items[0].sustainDots, 0);
+  assert.equal(groups[2].items[0].longLabel, "");
 
-  // Bar 2 beat 3-4: 2-beat sustained note "快" -> 1 sustain dot, label "3–4"
+  // Bar 2 beat 3-4: 2-beat sustained note "快" -> "2拍", label "3–4"
   const longGroup = groups[6];
   assert.equal(longGroup.barIndex, 1);
   assert.equal(longGroup.beatLabel, "3–4");
-  assert.equal(longGroup.items[0].sustainDots, 1);
-  assert.equal(getSustainDotCount(3), 2);
-  assert.equal(getSustainDotCount(4), 3);
+  assert.equal(longGroup.items[0].longLabel, "2拍");
+  assert.equal(getLongBeatLabel(3), "3拍");
+  assert.equal(getLongBeatLabel(4), "4拍");
 });
 
 
