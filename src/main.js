@@ -7,6 +7,7 @@ import { WHITE_KEYS, BLACK_KEYS, KEY_MAP, formatSolfegeHtml, computeSongStats } 
 import { createWebAudioEngine } from "./audio.js";
 import { createStorage } from "./storage.js";
 import { PlayerEngine } from "./playerEngine.js";
+import { groupRowNotesByBeat, getSustainDotCount } from "./rhythm.js";
 
 const audio = createWebAudioEngine();
 const storage = createStorage();
@@ -28,6 +29,7 @@ const countInToggle = document.getElementById("countInToggle");
 const metroToggle = document.getElementById("metroToggle");
 const pianoToggle = document.getElementById("pianoToggle");
 const jianpuToggle = document.getElementById("jianpuToggle");
+const beatNumToggle = document.getElementById("beatNumToggle");
 const fingerToggle = document.getElementById("fingerToggle");
 const kbdToggle = document.getElementById("kbdToggle");
 const kbdCard = document.getElementById("kbdCard");
@@ -228,10 +230,15 @@ function renderMeterChrome(song) {
   }
 
   beatRuler.innerHTML = "";
+  let beatCellIdx = 0;
   for (let bar = 0; bar < barsPerRow; bar++) {
     for (let b = 1; b <= beatsPerBar; b++) {
       const cell = document.createElement("div");
-      cell.className = "beat-cell" + (bar > 0 && b === 1 ? " bar-mid" : "");
+      cell.className =
+        "beat-cell" +
+        (b === 1 ? " beat-strong" : "") +
+        (bar > 0 && b === 1 ? " bar-mid" : "");
+      cell.dataset.beatIdx = String(beatCellIdx++);
       cell.textContent = String(b);
       beatRuler.appendChild(cell);
     }
@@ -308,28 +315,25 @@ function renderFullChantMap(activeRowIdx, { scrollChant = false } = {}) {
 
     const pillsWrap = document.createElement("div");
     pillsWrap.className = "chant-pills";
+    const showBeatNums = beatNumToggle?.checked || false;
+    const groups = groupRowNotesByBeat(row.notes, beatsPerBar);
     let bar2Added = false;
 
-    row.notes.forEach((n, nIdx) => {
-      if (!bar2Added && n.beat >= beatsPerBar && nIdx > 0) {
-        bar2Added = true;
-        const sep = document.createElement("span");
-        sep.className = "chant-sep";
-        sep.textContent = "|";
-        pillsWrap.appendChild(sep);
-      }
-
+    const buildPill = (item) => {
+      const n = item.note;
       const k = KEY_MAP[n.note];
       const pill = document.createElement("span");
       pill.className =
         "chant-pill" +
         (n.dur >= 2 ? " long" : "") +
+        (item.isStrong ? " strong-beat" : "") +
         (k?.isBlack ? " is-black" : "");
       pill.dataset.r = String(rIdx);
-      pill.dataset.n = String(nIdx);
+      pill.dataset.n = String(item.noteIdx);
       pill.style.background = k ? k.bg : "#efeae0";
       pill.style.borderColor = k ? k.bd : "transparent";
-      pill.innerHTML = k ? formatSolfegeHtml(k) : n.note;
+      const dotsHtml = item.sustainDots > 0 ? `<span class="pill-dots">${"·".repeat(item.sustainDots)}</span>` : "";
+      pill.innerHTML = `${k ? formatSolfegeHtml(k) : n.note}${dotsHtml}`;
       pill.onclick = (e) => {
         e.stopPropagation();
         audio.playTone(n.note, audio.getCurrentTime(), 0.55);
@@ -341,7 +345,39 @@ function renderFullChantMap(activeRowIdx, { scrollChant = false } = {}) {
         }
         setKeyHighlight(n.note);
       };
-      pillsWrap.appendChild(pill);
+      return pill;
+    };
+
+    groups.forEach((grp, gIdx) => {
+      if (!bar2Added && grp.barIndex === 1 && gIdx > 0) {
+        bar2Added = true;
+        const sep = document.createElement("span");
+        sep.className = "chant-sep";
+        sep.textContent = "|";
+        pillsWrap.appendChild(sep);
+      }
+
+      const unit = document.createElement("span");
+      unit.className = "chant-beat-unit";
+
+      if (showBeatNums) {
+        const num = document.createElement("span");
+        num.className = "chant-beat-num" + (grp.items[0]?.isStrong ? " strong" : "");
+        num.textContent = grp.beatLabel;
+        unit.appendChild(num);
+      }
+
+      if (grp.isSubBeatPair) {
+        const pair = document.createElement("span");
+        pair.className = "chant-beat-pair";
+        pair.title = "同拍半拍连音（合占 1 拍）";
+        grp.items.forEach((item) => pair.appendChild(buildPill(item)));
+        unit.appendChild(pair);
+      } else {
+        grp.items.forEach((item) => unit.appendChild(buildPill(item)));
+      }
+
+      pillsWrap.appendChild(unit);
     });
 
     bodyEl.appendChild(pillsWrap);
@@ -409,10 +445,12 @@ function renderRow(rowIdx, { scrollChant = false } = {}) {
 
     const solFontSize = showJp ? (isCompact ? "15px" : "19px") : (isCompact ? "17px" : "24px");
     const fingerHtml = showFinger && n.finger ? `<span class="note-finger" title="建议用第 ${n.finger} 指">${n.finger}</span>` : "";
+    const sustainCount = getSustainDotCount(n.dur);
+    const sustainHtml = sustainCount > 0 ? `<span class="note-sustain-dots">${"·".repeat(sustainCount)}</span>` : "";
     block.innerHTML = `
       ${fingerHtml}
       ${showJp ? `<div class="note-jianpu">${k ? k.jianpu : ""}</div>` : ""}
-      <div class="note-solfege" style="font-size:${solFontSize}">${k ? formatSolfegeHtml(k) : n.note}</div>
+      <div class="note-solfege" style="font-size:${solFontSize}">${k ? formatSolfegeHtml(k) : n.note}${sustainHtml}</div>
     `;
     block.onclick = () => {
       audio.playTone(n.note, audio.getCurrentTime(), 0.55);
@@ -458,6 +496,7 @@ function loadSongById(songId) {
 function clearActiveHighlights() {
   playhead.style.display = "none";
   beatLights.querySelectorAll(".beat-dot").forEach((d) => d.classList.remove("on"));
+  beatRuler.querySelectorAll(".beat-cell").forEach((c) => c.classList.remove("active"));
   notesTrack.querySelectorAll(".note-block.active").forEach((b) => b.classList.remove("active"));
   lyricsTrack.querySelectorAll(".lyric-cell.active").forEach((l) => l.classList.remove("active"));
   chantList.querySelectorAll(".chant-pill.active").forEach((p) => p.classList.remove("active"));
@@ -492,6 +531,10 @@ function startAnimation() {
         ? `原速试听 · ${row.section}`
         : row.section;
       dots.forEach((d, i) => d.classList.toggle("on", i === snap.beatInBar));
+      const activeBeatCell = Math.floor(snap.beatInRow);
+      beatRuler.querySelectorAll(".beat-cell").forEach((c) => {
+        c.classList.toggle("active", Number(c.dataset.beatIdx) === activeBeatCell);
+      });
 
       const trackRect = notesTrack.getBoundingClientRect();
       const wrapRect = notesTrack.parentElement.getBoundingClientRect();
@@ -682,6 +725,7 @@ countInToggle.onchange = () => engine.setOptions({ countIn: countInToggle.checke
 metroToggle.onchange = () => engine.setOptions({ metronome: metroToggle.checked });
 pianoToggle.onchange = () => engine.setOptions({ piano: pianoToggle.checked });
 jianpuToggle.onchange = () => renderRow(engine.currentRowIdx);
+beatNumToggle.onchange = () => renderFullChantMap(engine.currentRowIdx);
 fingerToggle.onchange = () => renderRow(engine.currentRowIdx);
 kbdToggle.onchange = () => {
   kbdCard.style.display = kbdToggle.checked ? "block" : "none";

@@ -59,18 +59,44 @@ export function createWebAudioEngine() {
     const ctx = ensureAudio();
     const t = Math.max(when ?? ctx.currentTime, ctx.currentTime);
 
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = "sine";
-    osc.frequency.setValueAtTime(isAccent ? 1150 : 820, t);
-    gain.gain.setValueAtTime(isAccent ? 0.18 : 0.1, t);
-    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+    if (isAccent) {
+      // Beat 1: warm, unmistakable wooden "咚!" (resonant low-mid body + crisp tap)
+      const bodyOsc = ctx.createOscillator();
+      const bodyGain = ctx.createGain();
+      bodyOsc.type = "triangle";
+      bodyOsc.frequency.setValueAtTime(460, t);
+      bodyOsc.frequency.exponentialRampToValueAtTime(200, t + 0.065);
+      bodyGain.gain.setValueAtTime(0.001, t);
+      bodyGain.gain.linearRampToValueAtTime(0.28, t + 0.004);
+      bodyGain.gain.exponentialRampToValueAtTime(0.001, t + 0.075);
+      bodyOsc.connect(bodyGain);
+      bodyGain.connect(ctx.destination);
+      bodyOsc.start(t);
+      bodyOsc.stop(t + 0.08);
 
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-
-    osc.start(t);
-    osc.stop(t + 0.045);
+      const tapOsc = ctx.createOscillator();
+      const tapGain = ctx.createGain();
+      tapOsc.type = "sine";
+      tapOsc.frequency.setValueAtTime(1280, t);
+      tapGain.gain.setValueAtTime(0.14, t);
+      tapGain.gain.exponentialRampToValueAtTime(0.001, t + 0.028);
+      tapOsc.connect(tapGain);
+      tapGain.connect(ctx.destination);
+      tapOsc.start(t);
+      tapOsc.stop(t + 0.032);
+    } else {
+      // Beats 2, 3, 4: light, gentle wooden "哒"
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(920, t);
+      gain.gain.setValueAtTime(0.095, t);
+      gain.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + 0.04);
+    }
   }
 
   return {

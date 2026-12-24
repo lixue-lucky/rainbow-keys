@@ -21,6 +21,7 @@ import assert from "node:assert/strict";
 import { PlayerEngine } from "../src/playerEngine.js";
 import { createStorage } from "../src/storage.js";
 import { validateSongData } from "../src/validator.js";
+import { groupRowNotesByBeat, getSustainDotCount } from "../src/rhythm.js";
 
 function makeFakeClock(initial = 0) {
   let now = initial;
@@ -497,4 +498,45 @@ test("R8: listen preview plays at listenBpm without count-in/metronome and resto
   assert.equal(engine.bpm, 50);
   assert.equal(engine.loopSong, true);
 });
+
+test("R9: rhythm visual grouping pairs half-beats, labels long notes, and marks strong beats", () => {
+  // Two Tigers Row 3 bar 1: G4(.5) A4(.5) | G4(.5) F4(.5) | E4(1) | C4(1)
+  const notes = [
+    { beat: 0, dur: 0.5, note: "G4", lyric: "一" },
+    { beat: 0.5, dur: 0.5, note: "A4", lyric: "只" },
+    { beat: 1, dur: 0.5, note: "G4", lyric: "没" },
+    { beat: 1.5, dur: 0.5, note: "F4", lyric: "有" },
+    { beat: 2, dur: 1, note: "E4", lyric: "耳" },
+    { beat: 3, dur: 1, note: "C4", lyric: "朵" },
+    { beat: 4, dur: 1, note: "E4", lyric: "跑" },
+    { beat: 5, dur: 1, note: "F4", lyric: "得" },
+    { beat: 6, dur: 2, note: "G4", lyric: "快" },
+  ];
+  const groups = groupRowNotesByBeat(notes, 4);
+  assert.equal(groups.length, 7);
+
+  // Beat 1: paired half-beats "一只", strong beat on first note
+  assert.equal(groups[0].isSubBeatPair, true);
+  assert.equal(groups[0].items.length, 2);
+  assert.equal(groups[0].beatLabel, "1");
+  assert.equal(groups[0].items[0].isStrong, true);
+  assert.equal(groups[0].items[1].isStrong, false);
+
+  // Beat 2: paired half-beats "没有"
+  assert.equal(groups[1].isSubBeatPair, true);
+  assert.equal(groups[1].beatLabel, "2");
+
+  // Beat 3 & 4: single 1-beat notes (not paired, 0 sustain dots)
+  assert.equal(groups[2].isSubBeatPair, false);
+  assert.equal(groups[2].items[0].sustainDots, 0);
+
+  // Bar 2 beat 3-4: 2-beat sustained note "快" -> 1 sustain dot, label "3–4"
+  const longGroup = groups[6];
+  assert.equal(longGroup.barIndex, 1);
+  assert.equal(longGroup.beatLabel, "3–4");
+  assert.equal(longGroup.items[0].sustainDots, 1);
+  assert.equal(getSustainDotCount(3), 2);
+  assert.equal(getSustainDotCount(4), 3);
+});
+
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rainbow Keys · 彩虹慢速跟练谱</title>
-  <link rel="stylesheet" href="./styles/main.css?v=1.1.5" />
+  <link rel="stylesheet" href="./styles/main.css?v=1.2.0" />
 </head>
 <body>
   <div class="app">
@@ -52,6 +52,10 @@
             <input type="checkbox" id="pianoToggle" checked />
           </label>
           <div class="popover-divider"></div>
+          <label class="opt-row">
+            <span>口诀显示 1-2-3-4 拍号</span>
+            <input type="checkbox" id="beatNumToggle" />
+          </label>
           <label class="opt-row">
             <span>显示指法提示 (1~5)</span>
             <input type="checkbox" id="fingerToggle" />
@@ -122,6 +126,6 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="./src/main.js?v=1.1.5"></script>
+  <script type="module" src="./src/main.js?v=1.2.0"></script>
 </body>
 </html>
